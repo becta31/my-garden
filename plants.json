@@ -16,8 +16,12 @@
           "name": "Осмокот",
           "dose": "1 внесение в грунт",
           "intervalDays": 180,
-          "months": [3],
-          "onlyStages": ["foliage"],
+          "months": [
+            3
+          ],
+          "onlyStages": [
+            "foliage"
+          ],
           "note": "Гранулы долгого действия"
         },
         {
@@ -25,9 +29,22 @@
           "name": "Янтарка",
           "dose": "1/1 мягкая доза",
           "intervalDays": 30,
-          "months": [3, 4, 5, 6, 7, 8, 9, 10],
-          "onlyStages": ["foliage"],
-          "conditions": ["active_growth"],
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "onlyStages": [
+            "foliage"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
           "note": "Поддержка иммунитета"
         }
       ]
@@ -48,8 +65,13 @@
           "name": "Осмокот High K",
           "dose": "1 внесение в грунт",
           "intervalDays": 180,
-          "months": [3, 4],
-          "onlyStages": ["foliage"],
+          "months": [
+            3,
+            4
+          ],
+          "onlyStages": [
+            "foliage"
+          ],
           "note": "Весеннее внесение"
         }
       ]
@@ -70,8 +92,17 @@
           "name": "Янтарка",
           "dose": "1/2 от инструкции",
           "intervalDays": 14,
-          "months": [3, 4, 5, 6, 7, 8],
-          "onlyStages": ["foliage"],
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "onlyStages": [
+            "foliage"
+          ],
           "note": "По слабой схеме"
         },
         {
@@ -79,8 +110,17 @@
           "name": "Bona Forte",
           "dose": "1/2 от инструкции",
           "intervalDays": 14,
-          "months": [3, 4, 5, 6, 7, 8],
-          "onlyStages": ["foliage"],
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "onlyStages": [
+            "foliage"
+          ],
           "note": "Чередовать с янтаркой"
         }
       ]
@@ -101,8 +141,13 @@
           "name": "Осмокот",
           "dose": "1 внесение в грунт",
           "intervalDays": 180,
-          "months": [3, 4],
-          "onlyStages": ["foliage"],
+          "months": [
+            3,
+            4
+          ],
+          "onlyStages": [
+            "foliage"
+          ],
           "note": "Только после выхода из покоя"
         }
       ]
@@ -122,21 +167,30 @@
         {
           "id": "akvarin",
           "name": "Акварин",
-          "dose": "1/2 дозы",
-          "intervalDays": 14,
-          "months": [1, 2, 3, 4, 5, 6, 7, 8],
-          "onlyStages": ["foliage", "bloom"],
-          "note": "Базовая подкормка"
-        },
-        {
-          "id": "mkf",
-          "name": "МКФ",
-          "dose": "1/2 дозы",
-          "intervalDays": 14,
-          "months": [1, 2, 3, 4, 5, 6, 7, 8],
-          "onlyStages": ["bloom"],
-          "conditions": ["buds"],
-          "note": "Только по бутонам"
+          "dose": "1/4 дозы по инструкции",
+          "intervalDays": 30,
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "note": "Только при фактическом активном росте и достаточном освещении; проверить пригодность состава, не вносить в сухой грунт и не совмещать с МКФ в один полив.",
+          "conditions": [
+            "active_growth"
+          ]
         }
       ]
     },
@@ -157,8 +211,19 @@
           "name": "Акварин",
           "dose": "1/2 дозы",
           "intervalDays": 21,
-          "months": [2, 3, 4, 5, 6, 7, 8],
-          "onlyStages": ["foliage", "bloom"],
+          "months": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
           "note": "Очень слабо"
         },
         {
@@ -166,8 +231,18 @@
           "name": "МКФ",
           "dose": "1/4–1/2 дозы",
           "intervalDays": 21,
-          "months": [2, 3, 4, 5, 6, 7, 8],
-          "conditions": ["flower_spike"],
+          "months": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "conditions": [
+            "flower_spike"
+          ],
           "note": "Только если есть цветонос"
         }
       ]
@@ -187,18 +262,30 @@
         {
           "id": "akvarin",
           "name": "Акварин",
-          "dose": "1/2 дозы",
-          "intervalDays": 14,
-          "months": [2, 3, 4, 5, 6, 7],
-          "onlyStages": ["foliage", "bloom"]
-        },
-        {
-          "id": "mkf",
-          "name": "МКФ",
-          "dose": "1/2 дозы",
-          "intervalDays": 14,
-          "months": [2, 3, 4, 5, 6, 7],
-          "conditions": ["buds"]
+          "dose": "1/4 дозы по инструкции",
+          "intervalDays": 30,
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
+          "note": "Только при фактическом активном росте и достаточном освещении; проверить пригодность состава, не вносить в сухой грунт и не совмещать с МКФ в один полив."
         }
       ]
     },
@@ -218,8 +305,17 @@
           "name": "Подкормка для суккулентов",
           "dose": "1/2 слабой дозы",
           "intervalDays": 30,
-          "months": [3, 4, 5, 6, 7, 8],
-          "onlyStages": ["foliage"]
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "onlyStages": [
+            "foliage"
+          ]
         }
       ]
     },
@@ -239,8 +335,16 @@
           "name": "Подкормка для суккулентов",
           "dose": "1/2 слабой дозы",
           "intervalDays": 30,
-          "months": [3, 4, 5, 6, 7],
-          "onlyStages": ["foliage"]
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "onlyStages": [
+            "foliage"
+          ]
         }
       ]
     },
@@ -260,8 +364,17 @@
           "name": "Подкормка для суккулентов",
           "dose": "1/2 дозы",
           "intervalDays": 30,
-          "months": [3, 4, 5, 6, 7, 8],
-          "onlyStages": ["foliage"]
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "onlyStages": [
+            "foliage"
+          ]
         }
       ]
     }

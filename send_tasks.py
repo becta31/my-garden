@@ -12,6 +12,7 @@ from rules import build_plant_block
 from ai_client import get_ai_comment
 
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import json
 import os
 import sys
@@ -215,18 +216,41 @@ def build_weather_line(weather):
     return f"🌡 {md_escape(str(weather['temp']))}°C \\| 💧 {md_escape(str(weather['hum']))}%\n"
 
 
-def build_ai_prompt(weather, month, delta_temp, plants_count):
-    parts = [
-        f"Месяц: {month}",
-        f"Температура: {weather.get('temp')}",
-        f"Влажность: {weather.get('hum')}",
-        f"Ветер: {weather.get('wind')}",
-        f"Описание погоды: {weather.get('desc')}",
-        f"Количество растений в сегодняшнем напоминании: {plants_count}",
+def build_ai_prompt(weather, month, delta_temp, plants, plants_to_remind, due_feeds):
+    due_ids = set(plants_to_remind)
+    context = [
+        {
+            "name": plant["name"],
+            "category": plant.get("category"),
+            "location": plant.get("location"),
+            "stage": plant["stage"],
+            "flags": plant.get("flags", {}),
+            "watering_reminder": plant["id"] in due_ids,
+            "scheduled_feeds": [
+                feed["name"] for feed in plant.get("feeds", []) or []
+                if (plant["id"], feed["id"]) in due_feeds
+            ],
+        }
+        for plant in plants
     ]
-    if delta_temp is not None:
-        parts.append(f"Изменение температуры к прошлому запуску: {delta_temp:+}°C")
-    parts.append("Дай короткий практический совет по поливу/уходу для домашнего сада на сегодня.")
+    parts = [
+        f"Месяц в Москве: {month}",
+        "Погода на улице (не условия в комнате):",
+        json.dumps({key: weather.get(key) for key in
+                    ("available", "temp", "hum", "wind", "desc")}, ensure_ascii=False),
+        "Растения и утверждённый план на сегодня:",
+        json.dumps(context, ensure_ascii=False),
+        "Выбери одно или два конкретных растения из списка и дай один "
+        "короткий практический совет на грамотном русском языке (до 60 слов). "
+        "Учитывай стадию развития, сезон и указанное размещение. "
+        "Не выдумывай температуру комнаты, влажность грунта или состояние корней. "
+        "Не назначай дополнительный полив или подкормку вне плана. "
+        "Если полив не запланирован, предложи осмотр, контроль света, "
+        "защиту от сквозняка или другую подходящую проверку без полива. "
+        "Не используй Markdown, заголовки и общие фразы.",
+    ]
+    if delta_temp is not None and weather.get("available"):
+        parts.append(f"Изменение уличной температуры: {delta_temp:+}°C")
     return "\n".join(parts)
 
 
@@ -252,7 +276,8 @@ def main():
 
     now_utc = datetime.now(timezone.utc)
     now_iso = now_utc.isoformat()
-    today_str = now_utc.strftime("%d.%m")
+    now_moscow = now_utc.astimezone(ZoneInfo("Europe/Moscow"))
+    today_str = now_moscow.strftime("%d.%m")
 
     text_parts = [f"🌿 *ПЛАН САДА — {md_escape(today_str)}*\n"]
     text_parts.append(build_weather_line(weather))
@@ -280,7 +305,8 @@ def main():
                 due_feeds_to_mark.append((plant_id, feed_id))
 
     ai_comment = get_ai_comment(
-        build_ai_prompt(weather, now_utc.month, delta_temp, len(plants_to_remind))
+        build_ai_prompt(weather, now_moscow.month, delta_temp, plants,
+                        plants_to_remind, due_feeds_to_mark)
     )
     comment = ai_comment or weather_comment_fallback(weather, now_utc.month, delta_temp)
     if comment:

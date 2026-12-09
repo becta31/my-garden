@@ -22,30 +22,30 @@
           "onlyStages": [
             "foliage"
           ],
-          "note": "Гранулы долгого действия"
+          "note": "Гранулы долгого действия",
+          "conditions": [
+            "active_growth"
+          ]
         },
         {
-          "id": "succinic",
-          "name": "Янтарка",
-          "dose": "1/1 мягкая доза",
+          "id": "citrus_winter",
+          "name": "Сбалансированное удобрение для цитрусовых",
+          "dose": "По инструкции зимнего удобрения; проверить остаточное действие гранул",
           "intervalDays": 30,
           "months": [
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10
+            11,
+            12,
+            1,
+            2
           ],
           "onlyStages": [
-            "foliage"
+            "foliage",
+            "bloom"
           ],
           "conditions": [
             "active_growth"
           ],
-          "note": "Поддержка иммунитета"
+          "note": "Зимняя схема; не совмещать с действующими гранулами."
         }
       ]
     },
@@ -91,40 +91,25 @@
       },
       "feeds": [
         {
-          "id": "succinic",
-          "name": "Янтарка",
-          "dose": "1/2 от инструкции",
-          "intervalDays": 14,
-          "months": [
-            3,
-            4,
-            5,
-            6,
-            7,
-            8
-          ],
-          "onlyStages": [
-            "foliage"
-          ],
-          "note": "По слабой схеме"
-        },
-        {
           "id": "bona_forte",
-          "name": "Bona Forte",
+          "name": "Комплекс для кактусов (повышенный калий)",
           "dose": "1/2 от инструкции",
-          "intervalDays": 14,
+          "intervalDays": 30,
           "months": [
-            3,
             4,
             5,
             6,
             7,
-            8
+            8,
+            9
           ],
           "onlyStages": [
             "foliage"
           ],
-          "note": "Чередовать с янтаркой"
+          "note": "Для сеянцев только при росте; проверить этикетку.",
+          "conditions": [
+            "active_growth"
+          ]
         }
       ]
     },
@@ -151,7 +136,10 @@
           "onlyStages": [
             "foliage"
           ],
-          "note": "Только после выхода из покоя"
+          "note": "Только после выхода из покоя",
+          "conditions": [
+            "active_growth"
+          ]
         }
       ]
     },
@@ -169,22 +157,16 @@
       "feeds": [
         {
           "id": "akvarin",
-          "name": "Акварин",
+          "name": "Сбалансированное комплексное удобрение для фиалок",
           "dose": "1/4 дозы по инструкции",
-          "intervalDays": 30,
+          "intervalDays": 28,
           "months": [
-            1,
-            2,
             3,
             4,
             5,
             6,
             7,
-            8,
-            9,
-            10,
-            11,
-            12
+            8
           ],
           "onlyStages": [
             "foliage",
@@ -211,7 +193,7 @@
       "feeds": [
         {
           "id": "akvarin",
-          "name": "Акварин",
+          "name": "Специализированное удобрение для орхидей",
           "dose": "1/2 дозы",
           "intervalDays": 21,
           "months": [
@@ -227,26 +209,10 @@
             "foliage",
             "bloom"
           ],
-          "note": "Очень слабо"
-        },
-        {
-          "id": "mkf",
-          "name": "МКФ",
-          "dose": "1/4–1/2 дозы",
-          "intervalDays": 21,
-          "months": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8
-          ],
+          "note": "Уточнить вид орхидеи и состав препарата.",
           "conditions": [
-            "flower_spike"
-          ],
-          "note": "Только если есть цветонос"
+            "active_growth"
+          ]
         }
       ]
     },
@@ -264,7 +230,7 @@
       "feeds": [
         {
           "id": "akvarin",
-          "name": "Акварин",
+          "name": "Комплексное удобрение для цветущих растений",
           "dose": "1/4 дозы по инструкции",
           "intervalDays": 30,
           "months": [
@@ -309,15 +275,18 @@
           "dose": "1/2 слабой дозы",
           "intervalDays": 30,
           "months": [
-            3,
             4,
             5,
             6,
             7,
-            8
+            8,
+            9
           ],
           "onlyStages": [
             "foliage"
+          ],
+          "conditions": [
+            "active_growth"
           ]
         }
       ]
@@ -339,14 +308,18 @@
           "dose": "1/2 слабой дозы",
           "intervalDays": 30,
           "months": [
-            3,
             4,
             5,
             6,
-            7
+            7,
+            8,
+            9
           ],
           "onlyStages": [
             "foliage"
+          ],
+          "conditions": [
+            "active_growth"
           ]
         }
       ]
@@ -366,17 +339,16 @@
           "id": "succulent_feed",
           "name": "Подкормка для суккулентов",
           "dose": "1/2 дозы",
-          "intervalDays": 30,
+          "intervalDays": 100,
           "months": [
-            3,
             4,
-            5,
-            6,
-            7,
             8
           ],
           "onlyStages": [
             "foliage"
+          ],
+          "conditions": [
+            "active_growth"
           ]
         }
       ]

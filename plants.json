@@ -25,7 +25,12 @@
           "note": "Гранулы долгого действия",
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": null,
+            "npkPercent": null,
+            "basis": "manufacturer_label"
+          }
         },
         {
           "id": "citrus_winter",
@@ -45,7 +50,12 @@
           "conditions": [
             "active_growth"
           ],
-          "note": "Зимняя схема; не совмещать с действующими гранулами."
+          "note": "Зимняя схема; не совмещать с действующими гранулами.",
+          "concentration": {
+            "labelDoseFraction": null,
+            "npkPercent": null,
+            "basis": "manufacturer_label"
+          }
         }
       ]
     },
@@ -75,7 +85,16 @@
           "note": "Весной 2026 внесён Osmocote Pro 19–9–10. Перед новым внесением проверить рост, температуру и остаточное действие гранул.",
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": null,
+            "npkPercent": {
+              "N": 13,
+              "P2O5": 7,
+              "K2O": 18
+            },
+            "basis": "manufacturer_label"
+          }
         }
       ]
     },
@@ -93,7 +112,7 @@
         {
           "id": "bona_forte",
           "name": "Комплекс для кактусов (повышенный калий)",
-          "dose": "1/2 от инструкции",
+          "dose": "50% нормы производителя; развести по этикетке",
           "intervalDays": 30,
           "months": [
             4,
@@ -109,7 +128,12 @@
           "note": "Для сеянцев только при росте; проверить этикетку.",
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": 0.5,
+            "npkPercent": null,
+            "basis": "conservative local schedule; not species-specific RHS concentration"
+          }
         }
       ]
     },
@@ -139,7 +163,12 @@
           "note": "Только после выхода из покоя",
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": null,
+            "npkPercent": null,
+            "basis": "manufacturer_label"
+          }
         }
       ]
     },
@@ -158,7 +187,7 @@
         {
           "id": "akvarin",
           "name": "Сбалансированное комплексное удобрение для фиалок",
-          "dose": "1/4 дозы по инструкции",
+          "dose": "25% нормы производителя; развести по этикетке",
           "intervalDays": 28,
           "months": [
             3,
@@ -175,7 +204,12 @@
           "note": "Весной 2026 внесён Osmocote Pro 19–9–10 (5–6 месяцев). Жидкая подкормка только при фактическом росте, достаточном освещении и отсутствии действующего гранулированного удобрения; проверить состав Акварина.",
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": 0.25,
+            "npkPercent": null,
+            "basis": "conservative local schedule; not species-specific RHS concentration"
+          }
         }
       ]
     },
@@ -194,7 +228,7 @@
         {
           "id": "akvarin",
           "name": "Специализированное удобрение для орхидей",
-          "dose": "1/2 дозы",
+          "dose": "50% нормы производителя; развести по этикетке",
           "intervalDays": 21,
           "months": [
             2,
@@ -212,7 +246,12 @@
           "note": "Уточнить вид орхидеи и состав препарата.",
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": 0.5,
+            "npkPercent": null,
+            "basis": "conservative local schedule; not species-specific RHS concentration"
+          }
         }
       ]
     },
@@ -231,7 +270,7 @@
         {
           "id": "akvarin",
           "name": "Комплексное удобрение для цветущих растений",
-          "dose": "1/4 дозы по инструкции",
+          "dose": "25% нормы производителя; развести по этикетке",
           "intervalDays": 30,
           "months": [
             1,
@@ -254,7 +293,12 @@
           "conditions": [
             "active_growth"
           ],
-          "note": "Весной 2026 внесён Osmocote Pro 19–9–10 (5–6 месяцев). Жидкая подкормка только при фактическом росте, достаточном освещении и отсутствии действующего гранулированного удобрения; проверить состав Акварина."
+          "note": "Весной 2026 внесён Osmocote Pro 19–9–10 (5–6 месяцев). Жидкая подкормка только при фактическом росте, достаточном освещении и отсутствии действующего гранулированного удобрения; проверить состав Акварина.",
+          "concentration": {
+            "labelDoseFraction": 0.25,
+            "npkPercent": null,
+            "basis": "conservative local schedule; not species-specific RHS concentration"
+          }
         }
       ]
     },
@@ -272,7 +316,7 @@
         {
           "id": "succulent_feed",
           "name": "Подкормка для суккулентов",
-          "dose": "1/2 слабой дозы",
+          "dose": "50% нормы производителя; развести по этикетке",
           "intervalDays": 30,
           "months": [
             4,
@@ -287,7 +331,12 @@
           ],
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": 0.5,
+            "npkPercent": null,
+            "basis": "conservative local schedule; not species-specific RHS concentration"
+          }
         }
       ]
     },
@@ -305,7 +354,7 @@
         {
           "id": "succulent_feed",
           "name": "Подкормка для суккулентов",
-          "dose": "1/2 слабой дозы",
+          "dose": "50% нормы производителя; развести по этикетке",
           "intervalDays": 30,
           "months": [
             4,
@@ -320,7 +369,12 @@
           ],
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": 0.5,
+            "npkPercent": null,
+            "basis": "conservative local schedule; not species-specific RHS concentration"
+          }
         }
       ]
     },
@@ -338,7 +392,7 @@
         {
           "id": "succulent_feed",
           "name": "Подкормка для суккулентов",
-          "dose": "1/2 дозы",
+          "dose": "50% нормы производителя; развести по этикетке",
           "intervalDays": 100,
           "months": [
             4,
@@ -349,7 +403,13 @@
           ],
           "conditions": [
             "active_growth"
-          ]
+          ],
+          "concentration": {
+            "labelDoseFraction": 0.5,
+            "npkPercent": null,
+            "basis": "RHS Aloe vera (conditional on species)",
+            "source": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-sunlight"
+          }
         }
       ]
     }

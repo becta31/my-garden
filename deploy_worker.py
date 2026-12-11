@@ -21,6 +21,7 @@ def run():
     secret=secrets.token_urlsafe(40)
     bindings={'GITHUB_TOKEN':os.environ['GARDEN_GITHUB_TOKEN'],'TELEGRAM_TOKEN':os.environ['TELEGRAM_TOKEN'],'TELEGRAM_CHAT_ID':os.environ['TELEGRAM_CHAT_ID'],'WEBHOOK_SECRET':secret}
     metadata={'main_module':'worker.mjs','compatibility_date':'2026-12-11','bindings':[{'name':k,'type':'secret_text','text':v} for k,v in bindings.items()]}
+    metadata['observability']={'logs':{'enabled':True,'invocation_logs':True,'persist':True}}
     url='https://api.cloudflare.com/client/v4/accounts/a77931f109408cf3463f879a372314f8/workers/scripts/my-garden-bot'
     with open('worker.mjs','rb') as code:
         r=requests.put(url,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']},files={'metadata':(None,json.dumps(metadata),'application/json'),'worker.mjs':('worker.mjs',code,'application/javascript+module')},timeout=60)

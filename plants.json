@@ -279,7 +279,7 @@
     },
     {
       "id": "orchid-ok",
-      "name": "Орхидея (нормальная)",
+      "name": "Орхидея",
       "category": "orchid",
       "location": "СВ/ЮЗ (по факту)",
       "waterFreq": 5,
@@ -663,7 +663,7 @@
     },
     {
       "id": "haworthia",
-      "name": "Предположительно хавортия",
+      "name": "Хавортия",
       "category": "succulent",
       "careGroup": "aloe_haworthia",
       "identification": "tentative",
@@ -718,7 +718,7 @@
     },
     {
       "id": "faucaria",
-      "name": "Предположительно фаукария",
+      "name": "Фаукария",
       "category": "succulent",
       "careGroup": "leaf_succulent",
       "identification": "tentative",

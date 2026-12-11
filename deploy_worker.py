@@ -1,5 +1,5 @@
 """Deployment in GitHub Actions: secrets never enter repository or stdout."""
-import os, json, secrets, sys
+import os, json, secrets, sys, time
 import requests
 HOST='https://my-garden-bot.becta31.workers.dev'
 def run():
@@ -15,9 +15,18 @@ def run():
     if not r.ok or not r.json().get('success'):
         raise RuntimeError(f'Cloudflare deployment failed HTTP {r.status_code}')
     print('Cloudflare deployment OK')
-    health=requests.get(HOST+'/health',timeout=20)
-    if not health.ok or not health.json().get('configured'):
-        raise RuntimeError('Worker health failed')
+    for attempt in range(12):
+        try:
+            health=requests.get(HOST+'/health',timeout=20)
+            if health.ok and health.json().get('configured'):
+                probe=requests.post(HOST+'/telegram',json={},headers={'X-Telegram-Bot-Api-Secret-Token':secret},timeout=20)
+                if probe.status_code==200:
+                    break
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(5)
+    else:
+        raise RuntimeError('Worker health/secret readiness failed after retries')
     denied=requests.post(HOST+'/telegram',json={},timeout=20)
     if denied.status_code!=403:
         raise RuntimeError('Unauthorized webhook was not rejected')

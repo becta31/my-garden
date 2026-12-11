@@ -1,0 +1,36 @@
+name: Test Garden Telegram delivery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Send a harmless test button
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
+          root='https://api.telegram.org/bot'+os.environ['TELEGRAM_TOKEN']+'/'
+          def call(method, body):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(root+method,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=20) as r:
+                      data=json.load(r)
+              except Exception as e:
+                  raise SystemExit(f'Telegram {method} failed: {type(e).__name__}') from None
+              if not data.get('ok'):
+                  raise SystemExit(f'Telegram {method} rejected')
+              return data['result']
+          info=call('getWebhookInfo',{})
+          if info.get('url')!='https://my-garden-bot.becta31.workers.dev/telegram':
+              raise SystemExit('Expected webhook is not registered')
+          print('Webhook registration verified')
+          call('sendMessage',{'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':'🧪 Тест связи садового бота. Нажмите кнопку один раз. Ответ «Недействительное напоминание» означает, что обработчик доступен. Полив и подкормка не записываются.','reply_markup':{'inline_keyboard':[[{'text':'Проверить связь (без записи ухода)','callback_data':'s:000000000000000000000000'}]]}})
+          print('Telegram accepted test message')
+          PY

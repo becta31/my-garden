@@ -5,6 +5,10 @@ on:
     - cron: '0 8 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: garden-reminder
+  cancel-in-progress: false
+
 jobs:
   notify:
     runs-on: ubuntu-latest
@@ -32,15 +36,26 @@ jobs:
           test -f last_weather.json || echo "{\"temp\": 0, \"saved_at\": null}" > last_weather.json
 
       - name: Run Garden Bot
+        id: bot
         env:
+          GITHUB_TOKEN: ${{ github.token }}
+          INTERACTIVE_ENABLED: ${{ vars.INTERACTIVE_ENABLED }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
           CITY_NAME: ${{ secrets.CITY_NAME }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python send_tasks.py
+        run: |
+          MODE=$(python check_interactive.py)
+          echo "interactive=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = "true" ]; then
+            python interactive_tasks.py
+          else
+            python send_tasks.py
+          fi
 
       - name: Commit and push changes
+        if: steps.bot.outputs.interactive == 'false'
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"

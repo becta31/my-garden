@@ -1,0 +1,74 @@
+"""Interactive reminder state: one CAS file, legacy data remains intact."""
+import base64, hashlib, json, os
+from datetime import timedelta
+import requests
+
+URL = 'https://api.github.com/repos/becta31/my-garden/contents/garden_events.json'
+
+def read_state():
+    r = requests.get(URL, headers=headers(), params={'ref':'main'}, timeout=20)
+    r.raise_for_status()
+    obj = r.json()
+    return json.loads(base64.b64decode(obj['content'])), obj['sha']
+
+def headers():
+    return {'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'], 'Accept':'application/vnd.github+json'}
+
+def mutate(fn):
+    for _ in range(5):
+        state, sha = read_state()
+        result = fn(state)
+        if result is None:
+            return None
+        r = requests.put(URL, headers=headers(), json={'branch':'main','sha':sha,'message':'Garden: reminder state','content':base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode()},timeout=20)
+        if r.ok:
+            return result
+        if r.status_code not in (409,422):
+            raise RuntimeError(f'GitHub write {r.status_code}')
+    raise RuntimeError('GitHub conflict retry exhausted')
+
+def reserve(plant, key, day, actions, feed=None):
+    rid = hashlib.sha256(f'{key}:{day}'.encode()).hexdigest()[:24]
+    def update(state):
+        if rid in state['reminders']:
+            return None
+        state['reminders'][rid] = {'plant':plant,'key':key,'day':day,'actions':actions,'feed':feed}
+        return rid
+    return mutate(update)
+
+def release(rid):
+    def update(state):
+        task = state['reminders'].get(rid)
+        if task and not task.get('result'):
+            del state['reminders'][rid]
+            return True
+    mutate(update)
+
+def effective_history(history, feeds, state):
+    for task in state['reminders'].values():
+        if task['key'].startswith('water:'):
+            entry=history.setdefault(task['plant'],{})
+            previous=(entry.get('last_reminded') or '')[:10]
+            if task['day'] >= previous:
+                entry['last_reminded']=task['day']+'T08:00:00+00:00'
+    for event in state['waterings']:
+        history.setdefault(event['plant'],{})['last_watered']=event['at']
+    for event in state['feedings']:
+        feeds.setdefault(event['plant'],{}).setdefault(event['feed'],{})['last_done']=event['at']
+    return history, feeds
+
+def due_override(state,key,today,normal):
+    if key in state['deferrals']:
+        return state['deferrals'][key] <= today
+    return normal
+
+def send_task(plant,key,day,actions,text,send,feed=None):
+    rid=reserve(plant,key,day,actions,feed)
+    if not rid:
+        return False
+    labels={'w':'Полил','m':'Грунт влажный','s':'Отложить до завтра','f':'Подкормил','o':'Действие закончилось'}
+    buttons=[[{'text':labels[a],'callback_data':f'{a}:{rid}'}] for a in actions]
+    if not send(text,buttons):
+        release(rid)
+        raise RuntimeError('Telegram delivery failed')
+    return True

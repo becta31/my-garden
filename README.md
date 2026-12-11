@@ -147,3 +147,10 @@ pip install requests
 ## 📌 Примечание
 
 Сейчас проект использует локальную логику правил и погодные данные. В текущей версии интеграции с Google Gemini в коде нет.
+
+### Интерактивные напоминания
+Старые `history.json`, `feed_history.json` и `plants.json` остаются без миграции. Новые напоминания и факты сохраняются отдельно в `garden_events.json` (reminders, waterings, feedings, deferrals). Взаимоисключающие кнопки записываются атомарно по SHA файла с повторным чтением при конфликте. Кнопка просроченного сообщения не изменяет историю. Группа растений подтверждается целиком, а подкормка — отдельно для каждого препарата. Влажный грунт или перенос назначают проверку на следующий день Москвы. Истечение Osmocote требует подтверждения окончания действия; до него обычная подкормка заблокирована.
+
+Развертывание: workflow **Deploy Garden Worker** использует существующие GitHub Secrets TELEGRAM_TOKEN, TELEGRAM_CHAT_ID и дополнительные CLOUDFLARE_API_TOKEN (только данный Worker), GARDEN_GITHUB_TOKEN (fine-grained, только данный репозиторий, Contents read/write). Генерируется случайный WEBHOOK_SECRET; передается только Cloudflare и Telegram. Планировщик автоматически выбирает интерактивный режим после проверки webhook и /health. Переменная INTERACTIVE_ENABLED=false отключает его, true требует активного webhook. Cron остается 08:00 UTC (11:00 MSK).
+
+Проверка: `node --test tests/worker.test.mjs` и `python -m unittest discover -s tests -v`.

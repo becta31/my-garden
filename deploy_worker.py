@@ -1,0 +1,39 @@
+"""Deployment in GitHub Actions: secrets never enter repository or stdout."""
+import os, json, secrets, sys
+import requests
+HOST='https://my-garden-bot.becta31.workers.dev'
+def run():
+    names=['CLOUDFLARE_API_TOKEN','GARDEN_GITHUB_TOKEN','TELEGRAM_TOKEN','TELEGRAM_CHAT_ID']
+    if any(not os.environ.get(x) for x in names):
+        raise RuntimeError('Required deployment secrets missing')
+    secret=secrets.token_urlsafe(40)
+    bindings={'GITHUB_TOKEN':os.environ['GARDEN_GITHUB_TOKEN'],'TELEGRAM_TOKEN':os.environ['TELEGRAM_TOKEN'],'TELEGRAM_CHAT_ID':os.environ['TELEGRAM_CHAT_ID'],'WEBHOOK_SECRET':secret}
+    metadata={'main_module':'worker.mjs','compatibility_date':'2026-12-11','bindings':[{'name':k,'type':'secret_text','text':v} for k,v in bindings.items()]}
+    url='https://api.cloudflare.com/client/v4/accounts/a77931f109408cf3463f879a372314f8/workers/scripts/my-garden-bot'
+    with open('worker.mjs','rb') as code:
+        r=requests.put(url,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']},files={'metadata':(None,json.dumps(metadata),'application/json'),'worker.mjs':('worker.mjs',code,'application/javascript+module')},timeout=60)
+    if not r.ok or not r.json().get('success'):
+        raise RuntimeError(f'Cloudflare deployment failed HTTP {r.status_code}')
+    print('Cloudflare deployment OK')
+    health=requests.get(HOST+'/health',timeout=20)
+    if not health.ok or not health.json().get('configured'):
+        raise RuntimeError('Worker health failed')
+    denied=requests.post(HOST+'/telegram',json={},timeout=20)
+    if denied.status_code!=403:
+        raise RuntimeError('Unauthorized webhook was not rejected')
+    print('Worker health and unauthorized request OK')
+    tg='https://api.telegram.org/bot'+bindings['TELEGRAM_TOKEN']+'/'
+    response=requests.post(tg+'setWebhook',json={'url':HOST+'/telegram','secret_token':secret,'allowed_updates':['callback_query']},timeout=20)
+    if not response.ok or not response.json().get('ok'):
+        raise RuntimeError('setWebhook failed')
+    info=requests.get(tg+'getWebhookInfo',timeout=20)
+    if not info.ok or info.json().get('result',{}).get('url')!=HOST+'/telegram':
+        raise RuntimeError('Webhook verification failed')
+    print('Telegram webhook configured and verified')
+if __name__=='__main__':
+    try:
+        run()
+    except Exception as e:
+        # requests exceptions can include URLs containing credentials.
+        print(str(e) if type(e) is RuntimeError else type(e).__name__,file=sys.stderr)
+        sys.exit(1)

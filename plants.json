@@ -6,113 +6,15 @@
       "category": "fruit",
       "location": "Окно (Оптимально СВ)",
       "waterFreq": 5,
-      "stage": "foliage",
+      "stage": "recover",
       "flags": {
-        "active_growth": true
+        "active_growth": false
       },
       "feeds": [
         {
-          "id": "osmocote",
-          "name": "Осмокот",
-          "dose": "1 внесение в грунт",
-          "intervalDays": 180,
-          "months": [
-            3
-          ],
-          "onlyStages": [
-            "foliage"
-          ],
-          "note": "Гранулы долгого действия",
-          "conditions": [
-            "active_growth"
-          ],
-          "concentration": {
-            "labelDoseFraction": null,
-            "npkPercent": null,
-            "basis": "manufacturer_label"
-          }
-        },
-        {
-          "id": "citrus_winter",
-          "name": "Сбалансированное удобрение для цитрусовых",
-          "dose": "По инструкции зимнего удобрения; проверить остаточное действие гранул",
-          "intervalDays": 30,
-          "months": [
-            11,
-            12,
-            1,
-            2
-          ],
-          "onlyStages": [
-            "foliage",
-            "bloom"
-          ],
-          "conditions": [
-            "active_growth"
-          ],
-          "note": "Зимняя схема; не совмещать с действующими гранулами.",
-          "concentration": {
-            "labelDoseFraction": null,
-            "npkPercent": null,
-            "basis": "manufacturer_label"
-          }
-        }
-      ]
-    },
-    {
-      "id": "adenium-young",
-      "name": "Адениум (Молодой)",
-      "category": "adenium",
-      "location": "Юго-Запад (Полка B + Лампа)",
-      "waterFreq": 7,
-      "stage": "foliage",
-      "flags": {
-        "active_growth": true
-      },
-      "feeds": [
-        {
-          "id": "osmocote_high_k",
-          "name": "Osmocote Bloom 13–7–18",
-          "dose": "По инструкции на упаковке, с учётом объёма субстрата",
-          "intervalDays": 90,
-          "months": [
-            3,
-            4
-          ],
-          "onlyStages": [
-            "foliage"
-          ],
-          "note": "Весной 2026 внесён Osmocote Pro 19–9–10. Перед новым внесением проверить рост, температуру и остаточное действие гранул.",
-          "conditions": [
-            "active_growth"
-          ],
-          "concentration": {
-            "labelDoseFraction": null,
-            "npkPercent": {
-              "N": 13,
-              "P2O5": 7,
-              "K2O": 18
-            },
-            "basis": "manufacturer_label"
-          }
-        }
-      ]
-    },
-    {
-      "id": "cactus-seeds",
-      "name": "Кактусы (Сеянцы)",
-      "category": "cactus",
-      "location": "Юго-Запад (Полка B + Лампа)",
-      "waterFreq": 4,
-      "stage": "foliage",
-      "flags": {
-        "active_growth": true
-      },
-      "feeds": [
-        {
-          "id": "bona_forte",
-          "name": "Комплекс для кактусов (повышенный калий)",
-          "dose": "50% нормы производителя; развести по этикетке",
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.5 г/л воды; только при активном росте",
           "intervalDays": 30,
           "months": [
             4,
@@ -123,19 +25,119 @@
             9
           ],
           "onlyStages": [
-            "foliage"
+            "foliage",
+            "bloom"
           ],
-          "note": "Для сеянцев только при росте; проверить этикетку.",
           "conditions": [
             "active_growth"
           ],
           "concentration": {
-            "labelDoseFraction": 0.5,
-            "npkPercent": null,
-            "basis": "conservative local schedule; not species-specific RHS concentration"
+            "gramsPerLiter": 0.5,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "soilVolumeLiters": 0.377,
+      "feedBlockedUntil": "2027-03-11",
+      "feedReviewDate": "2027-02-11"
+    },
+    {
+      "id": "adenium-young",
+      "name": "Адениум (Молодой)",
+      "category": "adenium",
+      "location": "Юго-Запад (Полка B + Лампа)",
+      "waterFreq": 7,
+      "stage": "foliage",
+      "flags": {
+        "active_growth": false
+      },
+      "feeds": [
+        {
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
+          "intervalDays": 30,
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
+          "concentration": {
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
+          }
+        }
+      ],
+      "soilVolumeLiters": 0.4,
+      "feedBlockedUntil": "2027-03-11",
+      "feedReviewDate": "2027-02-11",
+      "careGroup": "caudex",
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
+    },
+    {
+      "id": "cactus-seeds",
+      "name": "Кактусы",
+      "category": "cactus",
+      "location": "Юго-Запад (Полка B + Лампа)",
+      "waterFreq": 10,
+      "stage": "foliage",
+      "flags": {
+        "active_growth": false
+      },
+      "feeds": [
+        {
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
+          "intervalDays": 30,
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
+          "concentration": {
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
+          }
+        }
+      ],
+      "careGroup": "cactus",
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
     },
     {
       "id": "pomegranate-mini",
@@ -149,25 +151,33 @@
       },
       "feeds": [
         {
-          "id": "osmocote",
-          "name": "Осмокот",
-          "dose": "1 внесение в грунт",
-          "intervalDays": 180,
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.5 г/л воды; только при активном росте",
+          "intervalDays": 30,
           "months": [
-            3,
-            4
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
           ],
           "onlyStages": [
-            "foliage"
+            "foliage",
+            "bloom"
           ],
-          "note": "Только после выхода из покоя",
           "conditions": [
             "active_growth"
           ],
           "concentration": {
-            "labelDoseFraction": null,
-            "npkPercent": null,
-            "basis": "manufacturer_label"
+            "gramsPerLiter": 0.5,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
           }
         }
       ]
@@ -181,37 +191,43 @@
       "stage": "bloom",
       "flags": {
         "buds": true,
-        "active_growth": true
+        "active_growth": false
       },
       "feeds": [
         {
-          "id": "akvarin",
-          "name": "Сбалансированное комплексное удобрение для фиалок",
-          "dose": "25% нормы производителя; развести по этикетке",
-          "intervalDays": 28,
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.5 г/л воды; только при активном росте",
+          "intervalDays": 30,
           "months": [
-            3,
             4,
             5,
             6,
             7,
-            8
+            8,
+            9
           ],
           "onlyStages": [
             "foliage",
             "bloom"
           ],
-          "note": "Весной 2026 внесён Osmocote Pro 19–9–10 (5–6 месяцев). Жидкая подкормка только при фактическом росте, достаточном освещении и отсутствии действующего гранулированного удобрения; проверить состав Акварина.",
           "conditions": [
             "active_growth"
           ],
           "concentration": {
-            "labelDoseFraction": 0.25,
-            "npkPercent": null,
-            "basis": "conservative local schedule; not species-specific RHS concentration"
+            "gramsPerLiter": 0.5,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "soilVolumeLiters": 1.42,
+      "feedBlockedUntil": "2027-03-11",
+      "feedReviewDate": "2027-02-11"
     },
     {
       "id": "orchid-ok",
@@ -228,7 +244,7 @@
         {
           "id": "akvarin",
           "name": "Специализированное удобрение для орхидей",
-          "dose": "50% нормы производителя; развести по этикетке",
+          "dose": "25% нормы специализированного удобрения",
           "intervalDays": 21,
           "months": [
             2,
@@ -261,30 +277,24 @@
       "category": "flower",
       "location": "СВ / под лампой",
       "waterFreq": 4,
-      "stage": "foliage",
+      "stage": "dormant",
       "flags": {
         "buds": false,
-        "active_growth": true
+        "active_growth": false
       },
       "feeds": [
         {
-          "id": "akvarin",
-          "name": "Комплексное удобрение для цветущих растений",
-          "dose": "25% нормы производителя; развести по этикетке",
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.5 г/л воды; только при активном росте",
           "intervalDays": 30,
           "months": [
-            1,
-            2,
-            3,
             4,
             5,
             6,
             7,
             8,
-            9,
-            10,
-            11,
-            12
+            9
           ],
           "onlyStages": [
             "foliage",
@@ -293,14 +303,18 @@
           "conditions": [
             "active_growth"
           ],
-          "note": "Весной 2026 внесён Osmocote Pro 19–9–10 (5–6 месяцев). Жидкая подкормка только при фактическом росте, достаточном освещении и отсутствии действующего гранулированного удобрения; проверить состав Акварина.",
           "concentration": {
-            "labelDoseFraction": 0.25,
-            "npkPercent": null,
-            "basis": "conservative local schedule; not species-specific RHS concentration"
+            "gramsPerLiter": 0.5,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "waterCheck": "Проверить отмирание листьев и влажность; в покое полив только при необходимости."
     },
     {
       "id": "zamioculcas",
@@ -310,13 +324,13 @@
       "waterFreq": 7,
       "stage": "foliage",
       "flags": {
-        "active_growth": true
+        "active_growth": false
       },
       "feeds": [
         {
-          "id": "succulent_feed",
-          "name": "Подкормка для суккулентов",
-          "dose": "50% нормы производителя; развести по этикетке",
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.5 г/л воды; только при активном росте",
           "intervalDays": 30,
           "months": [
             4,
@@ -327,18 +341,28 @@
             9
           ],
           "onlyStages": [
-            "foliage"
+            "foliage",
+            "bloom"
           ],
           "conditions": [
             "active_growth"
           ],
           "concentration": {
-            "labelDoseFraction": 0.5,
-            "npkPercent": null,
-            "basis": "conservative local schedule; not species-specific RHS concentration"
+            "gramsPerLiter": 0.5,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "soilVolumeLiters": 1.6,
+      "feedBlockedUntil": "2027-03-11",
+      "feedReviewDate": "2027-02-11",
+      "careGroup": "zamioculcas",
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
     },
     {
       "id": "nolina",
@@ -348,13 +372,13 @@
       "waterFreq": 12,
       "stage": "foliage",
       "flags": {
-        "active_growth": true
+        "active_growth": false
       },
       "feeds": [
         {
-          "id": "succulent_feed",
-          "name": "Подкормка для суккулентов",
-          "dose": "50% нормы производителя; развести по этикетке",
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
           "intervalDays": 30,
           "months": [
             4,
@@ -365,18 +389,28 @@
             9
           ],
           "onlyStages": [
-            "foliage"
+            "foliage",
+            "bloom"
           ],
           "conditions": [
             "active_growth"
           ],
           "concentration": {
-            "labelDoseFraction": 0.5,
-            "npkPercent": null,
-            "basis": "conservative local schedule; not species-specific RHS concentration"
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "soilVolumeLiters": 1.6,
+      "feedBlockedUntil": "2027-03-11",
+      "feedReviewDate": "2027-02-11",
+      "careGroup": "caudex",
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
     },
     {
       "id": "aloe",
@@ -390,25 +424,219 @@
       },
       "feeds": [
         {
-          "id": "succulent_feed",
-          "name": "Подкормка для суккулентов",
-          "dose": "50% нормы производителя; развести по этикетке",
-          "intervalDays": 100,
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
+          "intervalDays": 30,
           "months": [
             4,
-            8
+            5,
+            6,
+            7,
+            8,
+            9
           ],
           "onlyStages": [
-            "foliage"
+            "foliage",
+            "bloom"
           ],
           "conditions": [
             "active_growth"
           ],
           "concentration": {
-            "labelDoseFraction": 0.5,
-            "npkPercent": null,
-            "basis": "RHS Aloe vera (conditional on species)",
-            "source": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-sunlight"
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
+          }
+        }
+      ],
+      "careGroup": "aloe_haworthia",
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
+    },
+    {
+      "id": "anacampseros",
+      "name": "Анакампсерос",
+      "category": "succulent",
+      "careGroup": "leaf_succulent",
+      "identification": "genus_confirmed",
+      "location": "Уточнить",
+      "waterFreq": 10,
+      "stage": "foliage",
+      "flags": {
+        "active_growth": false
+      },
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "feeds": [
+        {
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
+          "intervalDays": 30,
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
+          "concentration": {
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "echeveria",
+      "name": "Эхеверии (2 горшка)",
+      "category": "succulent",
+      "careGroup": "leaf_succulent",
+      "identification": "tentative",
+      "location": "Уточнить",
+      "waterFreq": 10,
+      "stage": "foliage",
+      "flags": {
+        "active_growth": false
+      },
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "feeds": [
+        {
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
+          "intervalDays": 30,
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
+          "concentration": {
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "haworthia",
+      "name": "Предположительно хавортия",
+      "category": "succulent",
+      "careGroup": "aloe_haworthia",
+      "identification": "tentative",
+      "location": "Уточнить",
+      "waterFreq": 10,
+      "stage": "foliage",
+      "flags": {
+        "active_growth": false
+      },
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "feeds": [
+        {
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
+          "intervalDays": 30,
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
+          "concentration": {
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faucaria",
+      "name": "Предположительно фаукария",
+      "category": "succulent",
+      "careGroup": "leaf_succulent",
+      "identification": "tentative",
+      "location": "Уточнить",
+      "waterFreq": 10,
+      "stage": "foliage",
+      "flags": {
+        "active_growth": false
+      },
+      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "feeds": [
+        {
+          "id": "rastvorin_b",
+          "name": "Растворин Б 17:8:22",
+          "dose": "0.25 г/л воды; только при активном росте",
+          "intervalDays": 30,
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "onlyStages": [
+            "foliage",
+            "bloom"
+          ],
+          "conditions": [
+            "active_growth"
+          ],
+          "concentration": {
+            "gramsPerLiter": 0.25,
+            "npkPercent": {
+              "N": 17,
+              "P2O5": 8,
+              "K2O": 22
+            },
+            "basis": "conservative local schedule"
           }
         }
       ]

@@ -7,7 +7,7 @@ from send_tasks import (get_last_event_ts, load_plants, load_history, load_feed_
 from rules import get_feed_due_status
 from interactive import read_state, effective_history, due_override, send_task, mutate
 from telegram_client import send_plant_to_telegram
-from notification_format import next_water_check, plant_card
+from notification_format import next_water_check, season_title, card_description, card_preview_url
 
 def main():
     plants=load_plants()
@@ -37,7 +37,9 @@ def main():
             water_date=state['deferrals'].get('water:'+pid) or next_water_check(p,last_day)
             if pid in water_ids or water_date<=today:
                 water_date=next_water_check(p,today)
-            tasks.append((pid,osmokey,['o','s'],plant_card(p,'🧪 Проверить остаточное действие Osmocote Bloom. Не вносить удобрение автоматически.'),None,{'nextCheck':water_date}))
+            osmo_desc=card_description('🧪 Проверить остаточное действие Osmocote Bloom. Не вносить удобрение автоматически.')
+            osmo_url=card_preview_url(pid,season_title(local.month,'Osmocote'),osmo_desc,cache_key=today)
+            tasks.append((pid,osmokey,['o','s'],'🧪 Проверка Osmocote',None,{'nextCheck':water_date},osmo_url))
         if blocked and (today<=blocked or not reviewed):
             continue
         for f in p.get('feeds',[]):
@@ -47,7 +49,9 @@ def main():
             # A deferral cannot override stage/season/feeding safety restrictions.
             if status['due'] and due_override(state,key,today,True):
                 feed_ids.append((pid,fid))
-                tasks.append((pid,key,['f','s'],plant_card(p,'🧪 '+status['message']),fid,{'feedInterval':int(f.get('intervalDays',999)),'feedMonths':f.get('months') or []}))
+                feed_desc=card_description('🧪 '+status['message'])
+                feed_url=card_preview_url(pid,season_title(local.month,'Подкормка'),feed_desc,cache_key=today)
+                tasks.append((pid,key,['f','s'],'🧪 Подкормка',fid,{'feedInterval':int(f.get('intervalDays',999)),'feedMonths':f.get('months') or []},feed_url))
     # Water and feeding buttons remain separate, so confirming one cannot mark the other.
     water_cards=[]
     for p,key in water_tasks:
@@ -60,7 +64,9 @@ def main():
             info='🧪 Osmocote: проверить действие'
         else:
             info='🧪 Подкормка: не назначена'
-        water_cards.append((pid,key,['w','m','s'],plant_card(p,'💧 '+p['waterCheck'],info),None,{'nextCheck':next_water_check(p,today)}))
+        water_desc=card_description('💧 '+p['waterCheck'],info)
+        water_url=card_preview_url(pid,season_title(local.month),water_desc,cache_key=today)
+        water_cards.append((pid,key,['w','m','s'],'💧 Полив и проверка грунта',None,{'nextCheck':next_water_check(p,today)},water_url))
     plant_order={p['id']:idx for idx,p in enumerate(plants)}
     tasks=sorted(water_cards+tasks,key=lambda task:plant_order[task[0]])
     weather=get_weather()
@@ -83,8 +89,8 @@ def main():
         if comment:
             header+='\n'+md_escape(comment)
         send_to_telegram(header)
-    for pid,key,actions,text,feed,presentation in tasks:
-        send_task(pid,key,today,actions,text,send_plant_to_telegram,feed,presentation)
+    for pid,key,actions,text,feed,presentation,preview_url in tasks:
+        send_task(pid,key,today,actions,text,send_plant_to_telegram,feed,presentation,preview_url=preview_url)
     print(f'{len(tasks)} planned tasks')
 if __name__=='__main__':
     main()

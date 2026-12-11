@@ -13,15 +13,15 @@ export const PLANT_NAMES = {
   'cactus-seeds': 'Кактусы',
   'pomegranate-mini': 'Гранат комнатный',
   'violets': 'Фиалки',
-  'orchid-ok': 'Орхидея (нормальная)',
+  'orchid-ok': 'Орхидея',
   'gloxinia': 'Глоксиния',
   'zamioculcas': 'Замиокулькас',
   'nolina': 'Нолина (Бокарнея)',
   'aloe': 'Алоэ',
   'anacampseros': 'Анакампсерос',
   'echeveria': 'Эхеверии (2 горшка)',
-  'haworthia': 'Предположительно хавортия',
-  'faucaria': 'Предположительно фаукария',
+  'haworthia': 'Хавортия',
+  'faucaria': 'Фаукария',
 };
 
 const escHtml = s => String(s ?? '')

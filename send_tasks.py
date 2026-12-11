@@ -226,6 +226,9 @@ def build_ai_prompt(weather, month, delta_temp, plants, plants_to_remind, due_fe
             "stage": plant["stage"],
             "flags": plant.get("flags", {}),
             "watering_reminder": plant["id"] in due_ids,
+            "care_group": plant.get("careGroup"),
+            "water_check": plant.get("waterCheck"),
+            "feed_blocked_until": plant.get("feedBlockedUntil"),
             "scheduled_feeds": [
                 feed["name"] for feed in plant.get("feeds", []) or []
                 if (plant["id"], feed["id"]) in due_feeds
@@ -244,7 +247,7 @@ def build_ai_prompt(weather, month, delta_temp, plants, plants_to_remind, due_fe
         "короткий практический совет на грамотном русском языке (до 60 слов). "
         "Учитывай стадию развития, сезон и указанное размещение. "
         "Не выдумывай температуру комнаты, влажность грунта или состояние корней. "
-        "Не назначай дополнительный полив или подкормку вне плана. "
+        "Напоминание о поливе означает проверку грунта, не обязательный полив. Не назначай дополнительный полив или подкормку вне плана. "
         "Если полив не запланирован, предложи осмотр, контроль света, "
         "защиту от сквозняка или другую подходящую проверку без полива. "
         "Не используй Markdown, заголовки и общие фразы.",
@@ -308,12 +311,12 @@ def main():
         build_ai_prompt(weather, now_moscow.month, delta_temp, plants,
                         plants_to_remind, due_feeds_to_mark)
     )
-    comment = ai_comment or weather_comment_fallback(weather, now_utc.month, delta_temp)
+    comment = ai_comment or weather_comment_fallback(weather, now_moscow.month, delta_temp)
     if comment:
         text_parts.insert(2, f"🤖 _{md_escape(comment)}_\n\n")
 
     if not plants_to_remind:
-        text_parts.append("✅ Полив никому не требуется\\. Отдыхаем\\!")
+        text_parts.append("✅ Проверка полива сегодня не запланирована\\. Отдыхаем\\!")
 
     message = "".join(text_parts).rstrip()
 
@@ -324,17 +327,9 @@ def main():
             history[pid]["last_reminded"] = now_iso
             history[pid].pop("last_watered", None)
 
-        for plant_id, feed_id in due_feeds_to_mark:
-            if plant_id not in feed_history or not isinstance(feed_history[plant_id], dict):
-                feed_history[plant_id] = {}
-            if feed_id not in feed_history[plant_id] or not isinstance(feed_history[plant_id][feed_id], dict):
-                feed_history[plant_id][feed_id] = {}
-            feed_history[plant_id][feed_id]["last_done"] = now_iso
-
         save_history(history)
-        save_feed_history(feed_history)
         print(f"✅ Готово. Напоминаний по поливу: {len(plants_to_remind)}.")
-        print(f"✅ Отмечено подкормок как выполненных: {len(due_feeds_to_mark)}.")
+        print(f"✅ Предложено подкормок (не отмечены выполненными): {len(due_feeds_to_mark)}.")
     else:
         print("❌ Сообщение не отправлено. История полива и подкормок не обновлялась.")
 

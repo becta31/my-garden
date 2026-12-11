@@ -81,6 +81,24 @@ def validate_feed(plant_name: str, feed: dict, index: int):
                 raise ValueError(f"{plant_name}: feeds[{index}].conditions содержит неизвестное условие '{cond}'")
 
 
+def season_for_month(month):
+    if month in (11, 12, 1, 2):
+        return "winter"
+    if month in (3, 4, 5):
+        return "spring"
+    if month in (6, 7, 8):
+        return "summer"
+    return "autumn"
+
+
+def watering_interval(plant, month):
+    config = plant.get("watering", {})
+    fallback = plant.get("waterFreq", 7)
+    if plant.get("stage", "").strip().lower() in ("dormant", "покой"):
+        return config.get("dormantIntervalDays", fallback)
+    return config.get("checkIntervalDays", {}).get(season_for_month(month), fallback)
+
+
 def validate_plant(plant: dict, index: int):
     if not isinstance(plant, dict):
         raise ValueError(f"plants[{index}] должен быть объектом")
@@ -96,6 +114,17 @@ def validate_plant(plant: dict, index: int):
     water_freq = plant.get("waterFreq")
     if not isinstance(water_freq, int) or water_freq <= 0:
         raise ValueError(f"{name}: waterFreq должен быть целым числом > 0")
+
+    config = plant.get("watering")
+    if config is not None:
+        if not isinstance(config, dict):
+            raise ValueError(f"{name}: watering должен быть объектом")
+        seasonal = config.get("checkIntervalDays")
+        if not isinstance(seasonal, dict) or set(seasonal) != {"winter", "spring", "summer", "autumn"}:
+            raise ValueError(f"{name}: необходимы четыре сезонных интервала")
+        for value in [*seasonal.values(), config.get("dormantIntervalDays")]:
+            if type(value) is not int or value <= 0:
+                raise ValueError(f"{name}: интервал проверки должен быть целым числом > 0")
 
     stage = plant.get("stage")
     if not isinstance(stage, str) or not stage.strip():
@@ -172,17 +201,16 @@ def parse_iso_dt(value: str):
         return None
 
 
-def days_since_last_reminder(plant_id: str, history: dict) -> int:
+def days_since_last_reminder(plant_id: str, history: dict, now: datetime) -> int:
     entry = history.get(plant_id, {})
     last = get_last_event_ts(entry)
     if not last:
         return 999
     try:
-        now = datetime.now(timezone.utc)
         last_dt = parse_iso_dt(last)
         if last_dt is None:
             return 999
-        return (now - last_dt).days
+        return (now.astimezone(ZoneInfo("Europe/Moscow")).date() - last_dt.astimezone(ZoneInfo("Europe/Moscow")).date()).days
     except Exception as e:
         print(f"Ошибка расчёта дней для {plant_id}: {e}")
         return 999
@@ -228,6 +256,7 @@ def build_ai_prompt(weather, month, delta_temp, plants, plants_to_remind, due_fe
             "watering_reminder": plant["id"] in due_ids,
             "care_group": plant.get("careGroup"),
             "water_check": plant.get("waterCheck"),
+            "check_interval_days": watering_interval(plant, month),
             "feed_blocked_until": plant.get("feedBlockedUntil"),
             "scheduled_feeds": [
                 feed["name"] for feed in plant.get("feeds", []) or []
@@ -284,6 +313,8 @@ def main():
 
     text_parts = [f"🌿 *ПЛАН САДА — {md_escape(today_str)}*\n"]
     text_parts.append(build_weather_line(weather))
+    season_label = {"winter": "зима", "spring": "весна", "summer": "лето", "autumn": "осень"}[season_for_month(now_moscow.month)]
+    text_parts.append(f"Режим: {season_label}\n\n")
 
     plants_to_remind = []
     due_feeds_to_mark = []
@@ -293,9 +324,9 @@ def main():
             continue
 
         plant_id = plant.get("id", plant.get("name", "unknown"))
-        water_freq = plant.get("waterFreq", 7)
+        water_freq = watering_interval(plant, now_moscow.month)
 
-        if days_since_last_reminder(plant_id, history) < water_freq:
+        if days_since_last_reminder(plant_id, history, now_utc) < water_freq:
             continue
 
         block, due_feeds = build_plant_block(plant, feed_history, now_utc, md_escape, parse_iso_dt)
@@ -325,7 +356,6 @@ def main():
             if pid not in history or not isinstance(history[pid], dict):
                 history[pid] = {}
             history[pid]["last_reminded"] = now_iso
-            history[pid].pop("last_watered", None)
 
         save_history(history)
         print(f"✅ Готово. Напоминаний по поливу: {len(plants_to_remind)}.")

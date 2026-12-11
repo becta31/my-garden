@@ -44,8 +44,16 @@ def run():
         raise RuntimeError('Unauthorized webhook was not rejected')
     print('Worker health and unauthorized request OK')
     tg='https://api.telegram.org/bot'+bindings['TELEGRAM_TOKEN']+'/'
-    response=requests.post(tg+'setWebhook',json={'url':HOST+'/telegram','secret_token':secret,'allowed_updates':['callback_query']},timeout=20)
-    validate_telegram(response,'setWebhook')
+    for attempt in range(6):
+        response=requests.post(tg+'setWebhook',json={'url':HOST+'/telegram','secret_token':secret,'allowed_updates':['callback_query']},timeout=20)
+        try:
+            validate_telegram(response,'setWebhook')
+            break
+        except RuntimeError as e:
+            if 'Failed to resolve host' not in str(e) or attempt==5:
+                raise
+            print(f'Telegram DNS resolution retry {attempt+1}/5',flush=True)
+            time.sleep(15 * (attempt+1))
     info=requests.get(tg+'getWebhookInfo',timeout=20)
     if not info.ok or info.json().get('result',{}).get('url')!=HOST+'/telegram':
         raise RuntimeError('Webhook verification failed')

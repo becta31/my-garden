@@ -45,7 +45,16 @@
       "soilVolumeLiters": 0.377,
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
-      "waterCheck": "Проверить влажность на глубине 1–2 см; при подсыхании полить, не оставлять воду в поддоне."
+      "waterCheck": "Проверить влажность на глубине 1–2 см; при подсыхании полить, не оставлять воду в поддоне.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 3,
+          "spring": 3,
+          "summer": 2,
+          "autumn": 3
+        },
+        "dormantIntervalDays": 3
+      }
     },
     {
       "id": "adenium-young",
@@ -93,7 +102,16 @@
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
       "careGroup": "caudex",
-      "waterCheck": "Проверить просыхание грунта и упругость каудекса; при отсутствии роста и прохладе полив сократить."
+      "waterCheck": "Проверить просыхание грунта и упругость каудекса; при отсутствии роста и прохладе полив сократить.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 10,
+          "spring": 7,
+          "summer": 4,
+          "autumn": 7
+        },
+        "dormantIntervalDays": 14
+      }
     },
     {
       "id": "cactus-seeds",
@@ -138,7 +156,16 @@
         }
       ],
       "careGroup": "cactus",
-      "waterCheck": "Проверить грунт и температуру; при прохладной сухой зимовке не поливать по календарю."
+      "waterCheck": "Проверить грунт и температуру; при прохладной сухой зимовке не поливать по календарю.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 21,
+          "spring": 10,
+          "summer": 7,
+          "autumn": 14
+        },
+        "dormantIntervalDays": 21
+      }
     },
     {
       "id": "pomegranate-mini",
@@ -182,7 +209,16 @@
           }
         }
       ],
-      "waterCheck": "Проверить влажность кома; в покое не допускать полного пересыхания корней."
+      "waterCheck": "Проверить влажность кома; в покое не допускать полного пересыхания корней.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 7,
+          "spring": 4,
+          "summer": 3,
+          "autumn": 5
+        },
+        "dormantIntervalDays": 7
+      }
     },
     {
       "id": "violets",
@@ -230,7 +266,16 @@
       "soilVolumeLiters": 1.42,
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
-      "waterCheck": "Проверить верхний слой; полить при подсыхании, не пересушивать ком."
+      "waterCheck": "Проверить верхний слой; полить при подсыхании, не пересушивать ком.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 3,
+          "spring": 3,
+          "summer": 2,
+          "autumn": 3
+        },
+        "dormantIntervalDays": 3
+      }
     },
     {
       "id": "orchid-ok",
@@ -273,7 +318,16 @@
           }
         }
       ],
-      "waterCheck": "Проверить просыхание субстрата и состояние корней; поливать только при необходимости."
+      "waterCheck": "Проверить просыхание субстрата и состояние корней; поливать только при необходимости.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 5,
+          "spring": 5,
+          "summer": 4,
+          "autumn": 5
+        },
+        "dormantIntervalDays": 5
+      }
     },
     {
       "id": "gloxinia",
@@ -318,7 +372,16 @@
           }
         }
       ],
-      "waterCheck": "При пожелтении листьев постепенно сокращать полив; после отмирания проверять клубень, не поливать по календарю."
+      "waterCheck": "При пожелтении листьев постепенно сокращать полив; после отмирания проверять клубень, не поливать по календарю.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 7,
+          "spring": 4,
+          "summer": 3,
+          "autumn": 5
+        },
+        "dormantIntervalDays": 7
+      }
     },
     {
       "id": "zamioculcas",
@@ -366,7 +429,16 @@
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
       "careGroup": "zamioculcas",
-      "waterCheck": "Поливать только после полного просыхания грунта."
+      "waterCheck": "Поливать только после полного просыхания грунта.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 14,
+          "spring": 12,
+          "summer": 10,
+          "autumn": 12
+        },
+        "dormantIntervalDays": 14
+      }
     },
     {
       "id": "nolina",
@@ -414,7 +486,16 @@
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
       "careGroup": "caudex",
-      "waterCheck": "Поливать только после полного просыхания грунта."
+      "waterCheck": "Поливать только после полного просыхания грунта.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 14,
+          "spring": 10,
+          "summer": 7,
+          "autumn": 10
+        },
+        "dormantIntervalDays": 14
+      }
     },
     {
       "id": "aloe",
@@ -459,7 +540,16 @@
         }
       ],
       "careGroup": "aloe_haworthia",
-      "waterCheck": "Поливать после полного просыхания грунта."
+      "waterCheck": "Поливать после полного просыхания грунта.",
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 14,
+          "spring": 10,
+          "summer": 7,
+          "autumn": 10
+        },
+        "dormantIntervalDays": 14
+      }
     },
     {
       "id": "anacampseros",
@@ -505,7 +595,16 @@
             "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 14,
+          "spring": 10,
+          "summer": 7,
+          "autumn": 10
+        },
+        "dormantIntervalDays": 14
+      }
     },
     {
       "id": "echeveria",
@@ -551,7 +650,16 @@
             "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 14,
+          "spring": 10,
+          "summer": 7,
+          "autumn": 10
+        },
+        "dormantIntervalDays": 14
+      }
     },
     {
       "id": "haworthia",
@@ -597,7 +705,16 @@
             "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 14,
+          "spring": 10,
+          "summer": 7,
+          "autumn": 10
+        },
+        "dormantIntervalDays": 14
+      }
     },
     {
       "id": "faucaria",
@@ -643,7 +760,16 @@
             "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "watering": {
+        "checkIntervalDays": {
+          "winter": 14,
+          "spring": 10,
+          "summer": 7,
+          "autumn": 10
+        },
+        "dormantIntervalDays": 14
+      }
     }
   ]
 }

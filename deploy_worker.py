@@ -46,7 +46,13 @@ def run():
     tg='https://api.telegram.org/bot'+bindings['TELEGRAM_TOKEN']+'/'
     webhook_data={'url':HOST+'/telegram','secret_token':secret,'allowed_updates':['callback_query']}
     for attempt in range(4):
-        response=requests.post(tg+'setWebhook',json=webhook_data,timeout=20)
+        for rate_attempt in range(5):
+            response=requests.post(tg+'setWebhook',json=webhook_data,timeout=20)
+            if response.status_code!=429:
+                break
+            delay=int(response.json().get('parameters',{}).get('retry_after',1))
+            print(f'Telegram rate limit: retry in {max(2,delay+1)}s',flush=True)
+            time.sleep(max(2,delay+1))
         try:
             validate_telegram(response,'setWebhook')
             break

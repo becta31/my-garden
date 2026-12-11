@@ -6,6 +6,18 @@ def run():
     names=['CLOUDFLARE_API_TOKEN','GARDEN_GITHUB_TOKEN','TELEGRAM_TOKEN','TELEGRAM_CHAT_ID']
     if any(not os.environ.get(x) for x in names):
         raise RuntimeError('Required deployment secrets missing')
+    tg='https://api.telegram.org/bot'+os.environ['TELEGRAM_TOKEN']+'/'
+    def validate_telegram(response, method):
+        try:
+            payload=response.json()
+        except ValueError:
+            raise RuntimeError(f'Telegram {method}: HTTP {response.status_code}, non-JSON response')
+        if not response.ok or not payload.get('ok'):
+            description=str(payload.get('description','')).replace(os.environ['TELEGRAM_TOKEN'],'[REDACTED]')
+            raise RuntimeError(f'Telegram {method}: HTTP {response.status_code}, {description[:200]}')
+        return payload
+    validate_telegram(requests.get(tg+'getMe',timeout=20),'getMe')
+    print('Telegram bot token verified')
     secret=secrets.token_urlsafe(40)
     bindings={'GITHUB_TOKEN':os.environ['GARDEN_GITHUB_TOKEN'],'TELEGRAM_TOKEN':os.environ['TELEGRAM_TOKEN'],'TELEGRAM_CHAT_ID':os.environ['TELEGRAM_CHAT_ID'],'WEBHOOK_SECRET':secret}
     metadata={'main_module':'worker.mjs','compatibility_date':'2026-12-11','bindings':[{'name':k,'type':'secret_text','text':v} for k,v in bindings.items()]}
@@ -33,8 +45,7 @@ def run():
     print('Worker health and unauthorized request OK')
     tg='https://api.telegram.org/bot'+bindings['TELEGRAM_TOKEN']+'/'
     response=requests.post(tg+'setWebhook',json={'url':HOST+'/telegram','secret_token':secret,'allowed_updates':['callback_query']},timeout=20)
-    if not response.ok or not response.json().get('ok'):
-        raise RuntimeError('setWebhook failed')
+    validate_telegram(response,'setWebhook')
     info=requests.get(tg+'getWebhookInfo',timeout=20)
     if not info.ok or info.json().get('result',{}).get('url')!=HOST+'/telegram':
         raise RuntimeError('Webhook verification failed')

@@ -78,12 +78,13 @@ def make_buttons(actions, rid):
         rows.append([button('s')])
     return rows
 
-def send_task(plant,key,day,actions,text,send,feed=None,presentation=None):
+def send_task(plant,key,day,actions,text,send,feed=None,presentation=None,preview_url=None):
     rid=reserve(plant,key,day,actions,feed,presentation)
     if not rid:
         return False
     buttons=make_buttons(actions,rid)
-    if not send(text,buttons,plant):
+    ok = send(text,buttons,plant,preview_url=preview_url) if preview_url is not None else send(text,buttons,plant)
+    if not ok:
         release(rid)
         raise RuntimeError('Telegram delivery failed')
     return True

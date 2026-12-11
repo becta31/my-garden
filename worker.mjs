@@ -1,10 +1,81 @@
-// Telegram callback handler. GitHub Contents API compare-and-swap is the transaction boundary.
+// Telegram callback handler + dynamic link-preview card renderer.
+// GitHub Contents API compare-and-swap is the transaction boundary.
 const base = 'https://api.github.com/repos/becta31/my-garden/contents/garden_events.json';
 const moscowDay = d => new Date(+d + 10800000).toISOString().slice(0,10);
 const tomorrowMoscow = d => moscowDay(new Date(+d + 86400000));
 const formatDay = d => d.split('-').reverse().join('.');
 const statuses = {w:'Полив записан',f:'Подкормка записана',m:'Грунт влажный. Проверка завтра',s:'Отложено до завтра',o:'Проверка зафиксирована'};
 const TEST_ID = '0'.repeat(24);
+
+export const PLANT_NAMES = {
+  'citrus-group': 'Лимоны / Цитрусы',
+  'adenium-young': 'Адениум (Молодой)',
+  'cactus-seeds': 'Кактусы',
+  'pomegranate-mini': 'Гранат комнатный',
+  'violets': 'Фиалки',
+  'orchid-ok': 'Орхидея (нормальная)',
+  'gloxinia': 'Глоксиния',
+  'zamioculcas': 'Замиокулькас',
+  'nolina': 'Нолина (Бокарнея)',
+  'aloe': 'Алоэ',
+  'anacampseros': 'Анакампсерос',
+  'echeveria': 'Эхеверии (2 горшка)',
+  'haworthia': 'Предположительно хавортия',
+  'faucaria': 'Предположительно фаукария',
+};
+
+const escHtml = s => String(s ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
+const escAttr = s => escHtml(s).replace(/\r?\n/g, '&#10;');
+
+export function renderCardHtml(url) {
+  const u = new URL(url);
+  const plantId = (u.searchParams.get('p') || '').trim();
+  const plantName = PLANT_NAMES[plantId];
+  if (!plantName) return null;
+  const title = (u.searchParams.get('t') || 'Уход за растением').slice(0, 120);
+  const description = (u.searchParams.get('d') || '').slice(0, 700);
+  const imageUrl = `https://raw.githubusercontent.com/becta31/my-garden/main/assets/cards/${encodeURIComponent(plantId)}.jpg`;
+  const pageUrl = u.toString();
+  const paragraphs = description
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map(line => `<p>${escHtml(line)}</p>`)
+    .join('');
+  return `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escHtml(plantName)}</title>
+<meta name="description" content="${escAttr(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${escAttr(plantName)}">
+<meta name="application-name" content="${escAttr(plantName)}">
+<meta property="og:title" content="${escAttr(title)}">
+<meta property="og:description" content="${escAttr(description)}">
+<meta property="og:url" content="${escAttr(pageUrl)}">
+<meta property="og:image" content="${escAttr(imageUrl)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="256">
+<meta property="og:image:height" content="256">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${escAttr(title)}">
+<meta name="twitter:description" content="${escAttr(description)}">
+<meta name="twitter:image" content="${escAttr(imageUrl)}">
+<style>
+:root{color-scheme:light dark}body{font:16px system-ui;margin:20px;max-width:540px}article{display:flex;gap:12px;align-items:flex-start}img{width:64px;height:64px;border-radius:12px;object-fit:cover}h1{font-size:20px;margin:0 0 4px}p{margin:6px 0}.sub{color:gray}
+</style>
+</head>
+<body><article><img src="${escAttr(imageUrl)}" width="64" height="64" alt="${escAttr(plantName)}"><section><h1>${escHtml(plantName)}</h1><p class="sub">${escHtml(title)}</p>${paragraphs}</section></article></body>
+</html>`;
+}
+
 export function nextCheck(task) {
   const at = new Date(task.resultAt);
   if (task.result==='m'||task.result==='s') return tomorrowMoscow(at);
@@ -34,7 +105,9 @@ export function confirmationPayload(message, status) {
   const entities=(sourceEntities||[]).filter(e=>e.offset+e.length<=baseText.length);
   const result={chat_id:message.chat.id,message_id:message.message_id,reply_markup:{inline_keyboard:[]}};
   if(caption) return {method:'editMessageCaption',body:{...result,caption:baseText+'\n\n'+status,caption_entities:entities}};
-  return {method:'editMessageText',body:{...result,text:baseText+'\n\n'+status,entities}};
+  const body={...result,text:baseText+'\n\n'+status,entities};
+  if(message.link_preview_options) body.link_preview_options=message.link_preview_options;
+  return {method:'editMessageText',body};
 }
 export function applyEvent(state, data, now = new Date()) {
   const [action,id] = data.split(':');
@@ -78,6 +151,11 @@ async function telegram(env,method,body){
 export default {async fetch(request,env){
   const path=new URL(request.url).pathname;
   if(path==='/health') return Response.json({version:1,configured:Boolean(env.TELEGRAM_TOKEN&&env.TELEGRAM_CHAT_ID&&env.GITHUB_TOKEN&&env.WEBHOOK_SECRET)});
+  if(path==='/card' && (request.method==='GET'||request.method==='HEAD')){
+    const html=renderCardHtml(request.url);
+    if(!html) return new Response('Not found',{status:404});
+    return new Response(request.method==='HEAD'?null:html,{status:200,headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}});
+  }
   if(path!=='/telegram' || request.method!=='POST') return new Response('Not found',{status:404});
   if(!env.WEBHOOK_SECRET || request.headers.get('X-Telegram-Bot-Api-Secret-Token')!==env.WEBHOOK_SECRET) return new Response('Forbidden',{status:403});
   try{
@@ -87,7 +165,7 @@ export default {async fetch(request,env){
     if(!/^[wfmso]:[a-f0-9]{24}$/.test(q.data||'')) return new Response('Bad callback',{status:400});
     const [action,id]=q.data.split(':');
     // Reserved test ID cannot write care history. Only a clearly marked test message uses it.
-    if (id===TEST_ID && q.message.caption?.startsWith('🧪 ТЕСТ')) {
+    if (id===TEST_ID && (q.message.caption?.startsWith('🧪 ТЕСТ') || q.message.text?.startsWith('🧪 ТЕСТ'))) {
       const task={result:action,resultAt:new Date().toISOString(),presentation:{nextCheck:tomorrowMoscow(new Date()),feedInterval:30}};
       const status='✅ Тест: '+statuses[action]+' (без записи)\n📅 Следующая тестовая проверка: '+formatDay(nextCheck(task))+' · 11:00 МСК';
       try {await telegram(env,'answerCallbackQuery',{callback_query_id:q.id,text:'Тест без записи'});} catch {}

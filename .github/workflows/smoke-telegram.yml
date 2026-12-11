@@ -4,33 +4,38 @@ on:
 permissions:
   contents: read
 jobs:
-  smoke:
+  violet-preview:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Send a harmless test button
+      - name: Send isolated violet link-preview test
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python - <<'PY'
           import os, json, urllib.request, urllib.error
-          root='https://api.telegram.org/bot'+os.environ['TELEGRAM_TOKEN']+'/'
-          def call(method, body):
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(root+method,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=20) as r:
-                      data=json.load(r)
-              except Exception as e:
-                  raise SystemExit(f'Telegram {method} failed: {type(e).__name__}') from None
-              if not data.get('ok'):
-                  raise SystemExit(f'Telegram {method} rejected')
-              return data['result']
-          info=call('getWebhookInfo',{})
-          if info.get('url')!='https://my-garden-bot.becta31.workers.dev/telegram':
-              raise SystemExit('Expected webhook is not registered')
-          print('Webhook registration verified')
-          call('sendMessage',{'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':'🧪 Тест связи садового бота. Нажмите кнопку один раз. Ответ «Недействительное напоминание» означает, что обработчик доступен. Полив и подкормка не записываются.','reply_markup':{'inline_keyboard':[[{'text':'Проверить связь (без записи ухода)','callback_data':'s:000000000000000000000000'}]]}})
-          print('Telegram accepted test message')
+          url='https://becta31.github.io/my-garden/violet-preview.html'
+          with urllib.request.urlopen(url,timeout=20) as response:
+              assert response.status==200 and b'og:image' in response.read()
+          with urllib.request.urlopen('https://becta31.github.io/my-garden/violet.jpg',timeout=20) as response:
+              assert response.status==200 and response.headers.get('Content-Type','').startswith('image/')
+          test_id='0'*24
+          keyboard=[[{'text':'💧 Полил','callback_data':'w:'+test_id},{'text':'Грунт влажный','callback_data':'m:'+test_id}],[{'text':'Отложить до завтра','callback_data':'s:'+test_id}]]
+          payload={'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':'🧪 Тест оформления · без записи ухода','link_preview_options':{'url':url,'prefer_small_media':True,'show_above_text':True},'reply_markup':{'inline_keyboard':keyboard}}
+          endpoint='https://api.telegram.org/bot'+os.environ['TELEGRAM_TOKEN']+'/sendMessage'
+          try:
+              with urllib.request.urlopen(urllib.request.Request(endpoint,data=json.dumps(payload).encode(),headers={'Content-Type':'application/json'}),timeout=30) as response:
+                  data=json.load(response)
+          except urllib.error.HTTPError as e:
+              raise SystemExit(f'Telegram sendMessage failed HTTP {e.code}') from None
+          except Exception as e:
+              raise SystemExit(f'Telegram sendMessage failed: {type(e).__name__}') from None
+          if not data.get('ok'):
+              raise SystemExit('Telegram rejected test')
+          sent=data['result']
+          assert sent.get('reply_markup',{}).get('inline_keyboard')==keyboard
+          print('Telegram accepted test sendMessage; keyboard verified')
+          options=sent.get('link_preview_options') or {}
+          print('Returned preview options:',json.dumps(options,ensure_ascii=False))
+          print('No document, filename or file size transmitted; no garden-state writes performed.')
           PY

@@ -154,3 +154,9 @@ pip install requests
 Развертывание: workflow **Deploy Garden Worker** использует существующие GitHub Secrets TELEGRAM_TOKEN, TELEGRAM_CHAT_ID и дополнительные CLOUDFLARE_API_TOKEN (только данный Worker), GARDEN_GITHUB_TOKEN (fine-grained, только данный репозиторий, Contents read/write). Генерируется случайный WEBHOOK_SECRET; передается только Cloudflare и Telegram. Планировщик автоматически выбирает интерактивный режим после проверки webhook и /health. Переменная INTERACTIVE_ENABLED=false отключает его, true требует активного webhook. Cron остается 08:00 UTC (11:00 MSK).
 
 Проверка: `node --test tests/worker.test.mjs` и `python -m unittest discover -s tests -v`.
+
+### Compact Telegram cards
+- The 14 original plant illustrations in `assets/thumbs/` are 64×64 JPEG files. Telegram receives them as a document with an explicitly uploaded thumbnail (not a full-width photo); the app controls the displayed tile size.
+- Watering: «Полил» / «Грунт влажный» on row 1, «Отложить до завтра» on row 2. Feeding is a separate due-only card, preserving independent confirmations and deferrals.
+- The Worker appends a permanent result and next scheduled check to the caption, removes the resolved keyboard, and safely handles duplicate callbacks. The predicted date follows the current seasonal/interval rules; feeding remains conditional on season, stage and flags.
+- Deployment workflow has an optional `notification_smoke` input. It sends marked test cards and checks a real Telegram caption edit via a synthetic signed callback restricted to the reserved zero ID. No care event is recorded; the workflow verifies the garden state SHA.

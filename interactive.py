@@ -27,12 +27,14 @@ def mutate(fn):
             raise RuntimeError(f'GitHub write {r.status_code}')
     raise RuntimeError('GitHub conflict retry exhausted')
 
-def reserve(plant, key, day, actions, feed=None):
+def reserve(plant, key, day, actions, feed=None, presentation=None):
     rid = hashlib.sha256(f'{key}:{day}'.encode()).hexdigest()[:24]
     def update(state):
         if rid in state['reminders']:
             return None
         state['reminders'][rid] = {'plant':plant,'key':key,'day':day,'actions':actions,'feed':feed}
+        if presentation:
+            state['reminders'][rid]['presentation'] = presentation
         return rid
     return mutate(update)
 
@@ -62,13 +64,26 @@ def due_override(state,key,today,normal):
         return state['deferrals'][key] <= today
     return normal
 
-def send_task(plant,key,day,actions,text,send,feed=None):
-    rid=reserve(plant,key,day,actions,feed)
+def make_buttons(actions, rid):
+    labels={'w':'Полил','m':'Грунт влажный','s':'Отложить до завтра','f':'Подкормил','o':'Действие закончилось'}
+    def button(a):
+        return {'text':labels[a],'callback_data':f'{a}:{rid}'}
+    rows=[]
+    if 'w' in actions and 'm' in actions:
+        rows.append([button('w'),button('m')])
+    else:
+        rows.extend([[button(a)] for a in actions if a in ('w','m')])
+    rows.extend([[button(a)] for a in actions if a not in ('w','m','s')])
+    if 's' in actions:
+        rows.append([button('s')])
+    return rows
+
+def send_task(plant,key,day,actions,text,send,feed=None,presentation=None):
+    rid=reserve(plant,key,day,actions,feed,presentation)
     if not rid:
         return False
-    labels={'w':'Полил','m':'Грунт влажный','s':'Отложить до завтра','f':'Подкормил','o':'Действие закончилось'}
-    buttons=[[{'text':labels[a],'callback_data':f'{a}:{rid}'}] for a in actions]
-    if not send(text,buttons):
+    buttons=make_buttons(actions,rid)
+    if not send(text,buttons,plant):
         release(rid)
         raise RuntimeError('Telegram delivery failed')
     return True

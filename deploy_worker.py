@@ -90,6 +90,9 @@ def run():
     if not info.ok or info.json().get('result',{}).get('url')!=HOST+'/telegram':
         raise RuntimeError('Webhook verification failed')
     print('Telegram webhook configured and verified')
+    if os.getenv('RUN_NOTIFICATION_SMOKE')=='true':
+        from smoke_notification import run_smoke
+        run_smoke(secret)
 if __name__=='__main__':
     try:
         run()

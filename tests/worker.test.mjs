@@ -43,3 +43,39 @@ test('GitHub CAS conflict retries against fresh snapshot; duplicate no additiona
   assert.equal(writes,2);
  }finally{globalThis.fetch=original;}
 });
+
+import {nextCheck,confirmationText,confirmationPayload} from '../worker.mjs';
+test('status displays next watering check and does not duplicate suffix',()=>{
+ const task={result:'w',resultAt:'2026-12-12T09:00:00Z',presentation:{nextCheck:'2026-12-15'}};
+ const status=confirmationText(task);
+ assert.match(status,/15\.12\.2026/);
+ const message={chat:{id:1},message_id:2,caption:'Фиалки\n💧 Проверить грунт',caption_entities:[{type:'bold',offset:0,length:6}]};
+ let edit=confirmationPayload(message,status);
+ assert.equal(edit.method,'editMessageCaption');
+ assert.deepEqual(edit.body.reply_markup,{inline_keyboard:[]});
+ assert.deepEqual(edit.body.caption_entities,message.caption_entities);
+ assert.equal(confirmationPayload({...message,caption:edit.body.caption},status).body.caption,edit.body.caption);
+});
+test('feeding next eligible scheduled date uses full elapsed days and season',()=>{
+ assert.equal(nextCheck({result:'f',resultAt:'2026-12-12T09:00:00Z',presentation:{feedInterval:30,feedMonths:[1]}}),'2027-01-12');
+ assert.equal(nextCheck({result:'f',resultAt:'2026-12-12T07:00:00Z',presentation:{feedInterval:30,feedMonths:[3]}}),'2027-03-01');
+});
+test('wet/snooze next day Moscow',()=>{
+ assert.equal(nextCheck({result:'m',resultAt:'2026-12-12T22:00:00Z'}),'2026-12-14');
+ assert.equal(nextCheck({result:'s',resultAt:'2026-12-12T20:30:00Z'}),'2026-12-13');
+});
+test('smoke ID edits real caption path without touching GitHub history',async()=>{
+ const original=globalThis.fetch,calls=[];
+ globalThis.fetch=async(url,opts)=>{
+  calls.push({url,body:JSON.parse(opts.body)});
+  assert.ok(url.startsWith('https://api.telegram.org/'));
+  return Response.json({ok:true});
+ };
+ try{
+  const r=await handler.fetch(new Request('https://example.org/telegram',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':'secret'},body:JSON.stringify({callback_query:{id:'test',from:{id:1},message:{chat:{id:1},message_id:2,caption:'🧪 ТЕСТ — без записи'},data:'s:'+'0'.repeat(24)}})}),{WEBHOOK_SECRET:'secret',TELEGRAM_CHAT_ID:'1',TELEGRAM_TOKEN:'dummy',GITHUB_TOKEN:'unused'});
+  assert.equal(r.status,200);
+  assert.equal(await r.text(),'Test OK');
+  assert.match(calls[1].url,/editMessageCaption$/);
+  assert.match(calls[1].body.caption,/без записи/);
+ }finally{globalThis.fetch=original;}
+});

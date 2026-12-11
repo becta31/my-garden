@@ -32,7 +32,15 @@ def run_smoke(secret):
     # Synthetic test callback, never writes a real event. The Worker performs
     # a real Telegram editMessageCaption against this test message.
     chat_id=int(os.environ["TELEGRAM_CHAT_ID"])
-    r=requests.post(HOST+"/telegram",headers={"X-Telegram-Bot-Api-Secret-Token":secret},json={"callback_query":{"id":"synthetic-garden-smoke","data":"s:"+TEST_ID,"from":{"id":chat_id},"message":msg}},timeout=30)
+    print("Smoke: send response chat matches configured ID =",str(msg.get("chat",{}).get("id"))==str(chat_id),flush=True)
+    # Construct explicitly from the authorized destination and returned message ID.
+    # Do not pass unrelated fields supplied by sendDocument.
+    message={"chat":{"id":str(os.environ["TELEGRAM_CHAT_ID"])},"message_id":msg["message_id"],"caption":msg["caption"],"caption_entities":msg.get("caption_entities",[])}
+    headers={"X-Telegram-Bot-Api-Secret-Token":secret}
+    probe=requests.post(HOST+"/telegram",headers=headers,json={},timeout=20)
+    if probe.status_code!=200:
+        raise RuntimeError(f"Smoke: signed probe rejected HTTP {probe.status_code}")
+    r=requests.post(HOST+"/telegram",headers=headers,json={"callback_query":{"id":"synthetic-garden-smoke","data":"s:"+TEST_ID,"from":{"id":str(os.environ["TELEGRAM_CHAT_ID"])},"message":message}},timeout=30)
     if r.status_code!=200 or r.text!="Test OK":
         raise RuntimeError(f"Smoke: Worker edit failed HTTP {r.status_code}")
     if state_sha()!=before:

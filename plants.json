@@ -5,7 +5,7 @@
       "name": "Лимоны / Цитрусы",
       "category": "fruit",
       "location": "Окно (Оптимально СВ)",
-      "waterFreq": 5,
+      "waterFreq": 3,
       "stage": "recover",
       "flags": {
         "active_growth": false
@@ -44,14 +44,15 @@
       ],
       "soilVolumeLiters": 0.377,
       "feedBlockedUntil": "2027-03-11",
-      "feedReviewDate": "2027-02-11"
+      "feedReviewDate": "2027-02-11",
+      "waterCheck": "Проверить влажность на глубине 1–2 см; при подсыхании полить, не оставлять воду в поддоне."
     },
     {
       "id": "adenium-young",
       "name": "Адениум (Молодой)",
       "category": "adenium",
       "location": "Юго-Запад (Полка B + Лампа)",
-      "waterFreq": 7,
+      "waterFreq": 10,
       "stage": "foliage",
       "flags": {
         "active_growth": false
@@ -92,14 +93,14 @@
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
       "careGroup": "caudex",
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
+      "waterCheck": "Проверить просыхание грунта и упругость каудекса; при отсутствии роста и прохладе полив сократить."
     },
     {
       "id": "cactus-seeds",
       "name": "Кактусы",
       "category": "cactus",
       "location": "Юго-Запад (Полка B + Лампа)",
-      "waterFreq": 10,
+      "waterFreq": 14,
       "stage": "foliage",
       "flags": {
         "active_growth": false
@@ -137,7 +138,7 @@
         }
       ],
       "careGroup": "cactus",
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
+      "waterCheck": "Проверить грунт и температуру; при прохладной сухой зимовке не поливать по календарю."
     },
     {
       "id": "pomegranate-mini",
@@ -180,14 +181,15 @@
             "basis": "conservative local schedule"
           }
         }
-      ]
+      ],
+      "waterCheck": "Проверить влажность кома; в покое не допускать полного пересыхания корней."
     },
     {
       "id": "violets",
       "name": "Фиалки",
       "category": "flower",
       "location": "СВ/под лампой (по факту)",
-      "waterFreq": 4,
+      "waterFreq": 3,
       "stage": "bloom",
       "flags": {
         "buds": true,
@@ -227,14 +229,15 @@
       ],
       "soilVolumeLiters": 1.42,
       "feedBlockedUntil": "2027-03-11",
-      "feedReviewDate": "2027-02-11"
+      "feedReviewDate": "2027-02-11",
+      "waterCheck": "Проверить верхний слой; полить при подсыхании, не пересушивать ком."
     },
     {
       "id": "orchid-ok",
       "name": "Орхидея (нормальная)",
       "category": "orchid",
       "location": "СВ/ЮЗ (по факту)",
-      "waterFreq": 7,
+      "waterFreq": 5,
       "stage": "foliage",
       "flags": {
         "flower_spike": false,
@@ -269,14 +272,15 @@
             "basis": "conservative local schedule; not species-specific RHS concentration"
           }
         }
-      ]
+      ],
+      "waterCheck": "Проверить просыхание субстрата и состояние корней; поливать только при необходимости."
     },
     {
       "id": "gloxinia",
       "name": "Глоксиния",
       "category": "flower",
       "location": "СВ / под лампой",
-      "waterFreq": 4,
+      "waterFreq": 7,
       "stage": "dormant",
       "flags": {
         "buds": false,
@@ -314,14 +318,14 @@
           }
         }
       ],
-      "waterCheck": "Проверить отмирание листьев и влажность; в покое полив только при необходимости."
+      "waterCheck": "При пожелтении листьев постепенно сокращать полив; после отмирания проверять клубень, не поливать по календарю."
     },
     {
       "id": "zamioculcas",
       "name": "Замиокулькас",
       "category": "succulent",
       "location": "Комната, рассеянный свет",
-      "waterFreq": 7,
+      "waterFreq": 14,
       "stage": "foliage",
       "flags": {
         "active_growth": false
@@ -362,14 +366,14 @@
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
       "careGroup": "zamioculcas",
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
+      "waterCheck": "Поливать только после полного просыхания грунта."
     },
     {
       "id": "nolina",
       "name": "Нолина (Бокарнея)",
       "category": "succulent",
       "location": "Светлое окно",
-      "waterFreq": 12,
+      "waterFreq": 14,
       "stage": "foliage",
       "flags": {
         "active_growth": false
@@ -410,7 +414,7 @@
       "feedBlockedUntil": "2027-03-11",
       "feedReviewDate": "2027-02-11",
       "careGroup": "caudex",
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
+      "waterCheck": "Поливать только после полного просыхания грунта."
     },
     {
       "id": "aloe",
@@ -455,7 +459,7 @@
         }
       ],
       "careGroup": "aloe_haworthia",
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости с учётом роста и температуры."
+      "waterCheck": "Поливать после полного просыхания грунта."
     },
     {
       "id": "anacampseros",
@@ -469,7 +473,7 @@
       "flags": {
         "active_growth": false
       },
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "waterCheck": "Поливать после полного просыхания грунта с учётом роста.",
       "feeds": [
         {
           "id": "rastvorin_b",
@@ -515,7 +519,7 @@
       "flags": {
         "active_growth": false
       },
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "waterCheck": "Поливать после полного просыхания грунта; не оставлять воду в розетке.",
       "feeds": [
         {
           "id": "rastvorin_b",
@@ -561,7 +565,7 @@
       "flags": {
         "active_growth": false
       },
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "waterCheck": "Поливать после почти полного просыхания грунта с учётом роста.",
       "feeds": [
         {
           "id": "rastvorin_b",
@@ -602,12 +606,12 @@
       "careGroup": "leaf_succulent",
       "identification": "tentative",
       "location": "Уточнить",
-      "waterFreq": 10,
+      "waterFreq": 14,
       "stage": "foliage",
       "flags": {
         "active_growth": false
       },
-      "waterCheck": "Проверить просыхание грунта; поливать только при необходимости.",
+      "waterCheck": "Проверить просыхание и фазу роста; поливать только при необходимости.",
       "feeds": [
         {
           "id": "rastvorin_b",

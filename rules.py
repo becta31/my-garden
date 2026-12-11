@@ -1,4 +1,5 @@
-from datetime import datetime
+from datetime import datetime, date
+from zoneinfo import ZoneInfo
 
 
 def feeding_allowed_by_stage(stage: str) -> bool:
@@ -23,7 +24,11 @@ def check_condition(plant: dict, cond: str) -> bool:
 def get_feed_due_status(plant: dict, feed: dict, feed_history: dict, now_utc: datetime, parse_iso_dt):
     plant_id = plant.get("id", "unknown")
     stage = str(plant.get("stage", "")).strip().lower()
-    month = now_utc.month
+    today = now_utc.astimezone(ZoneInfo("Europe/Moscow")).date()
+    month = today.month
+    blocked = plant.get("feedBlockedUntil")
+    if blocked and today <= date.fromisoformat(blocked):
+        return {"due": False, "message": f"Осмокот действует: без подкормок до проверки ({blocked})"}
 
     feed_id = feed.get("id", "feed")
     feed_name = feed.get("name", "Подкормка")
@@ -75,7 +80,7 @@ def get_feed_due_status(plant: dict, feed: dict, feed_history: dict, now_utc: da
     if last_done is None:
         return {
             "due": True,
-            "message": f"{feed_name} — {dose}, сделать сегодня"
+            "message": f"{feed_name} — {dose}, при необходимости, после проверки роста и влажности"
         }
 
     days_passed = (now_utc - last_done).days
@@ -89,7 +94,7 @@ def get_feed_due_status(plant: dict, feed: dict, feed_history: dict, now_utc: da
 
     return {
         "due": True,
-        "message": f"{feed_name} — {dose}, сделать сегодня"
+        "message": f"{feed_name} — {dose}, при необходимости, после проверки роста и влажности"
     }
 
 
@@ -100,13 +105,13 @@ def build_plant_block(plant: dict, feed_history: dict, now_utc: datetime, md_esc
 
     lines = [
         f"📍 *{md_escape(name)}*",
-        "💧 *Полив*"
+        f"💧 {md_escape(plant.get('waterCheck', 'Проверить грунт; поливать только при необходимости.'))}"
     ]
 
     due_feeds = []
 
     if stage in ("dormant", "покой"):
-        lines.append("❄️ Режим покоя: *только вода*")
+        lines.append("❄️ Режим покоя: без подкормок; полив только при необходимости")
     elif stage in ("recover", "восстановление"):
         lines.append("🚑 Восстановление: без удобрений")
     else:

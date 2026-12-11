@@ -1,5 +1,5 @@
 """Deployment in GitHub Actions: secrets never enter repository or stdout."""
-import os, json, secrets, sys, time
+import os, json, secrets, sys, time, socket, ssl, http.client, ipaddress
 import requests
 HOST='https://my-garden-bot.becta31.workers.dev'
 def run():
@@ -44,16 +44,41 @@ def run():
         raise RuntimeError('Unauthorized webhook was not rejected')
     print('Worker health and unauthorized request OK')
     tg='https://api.telegram.org/bot'+bindings['TELEGRAM_TOKEN']+'/'
-    for attempt in range(6):
-        response=requests.post(tg+'setWebhook',json={'url':HOST+'/telegram','secret_token':secret,'allowed_updates':['callback_query']},timeout=20)
+    webhook_data={'url':HOST+'/telegram','secret_token':secret,'allowed_updates':['callback_query']}
+    for attempt in range(4):
+        response=requests.post(tg+'setWebhook',json=webhook_data,timeout=20)
         try:
             validate_telegram(response,'setWebhook')
             break
         except RuntimeError as e:
-            if 'Failed to resolve host' not in str(e) or attempt==5:
+            if 'Failed to resolve host' not in str(e):
                 raise
-            print(f'Telegram DNS resolution retry {attempt+1}/5',flush=True)
-            time.sleep(15 * (attempt+1))
+            if attempt < 2:
+                print(f'Telegram DNS resolution retry {attempt+1}/2',flush=True)
+                time.sleep(10 * (attempt+1))
+                continue
+            if attempt==3:
+                raise
+            # Telegram supports ip_address; use a currently published public A record,
+            # while preserving the URL hostname, TLS certificate verification and SNI.
+            host=HOST.split('://',1)[1]
+            records=requests.get('https://cloudflare-dns.com/dns-query',params={'name':host,'type':'A'},headers={'Accept':'application/dns-json'},timeout=15).json()
+            candidates=[x['data'] for x in records.get('Answer',[]) if x.get('type')==1 and ipaddress.ip_address(x['data']).is_global]
+            for ip in candidates:
+                try:
+                    with socket.create_connection((ip,443),timeout=10) as sock:
+                        with ssl.create_default_context().wrap_socket(sock,server_hostname=host) as tls:
+                            tls.sendall(f'GET /health HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n'.encode())
+                            check=http.client.HTTPResponse(tls)
+                            check.begin()
+                            if check.status==200 and json.loads(check.read()).get('configured'):
+                                webhook_data['ip_address']=ip
+                                break
+                except (OSError, ValueError, http.client.HTTPException):
+                    continue
+            if 'ip_address' not in webhook_data:
+                raise RuntimeError('No DNS A record passed direct HTTPS verification')
+            print('Telegram DNS fallback: verified current Worker A record with TLS',flush=True)
     info=requests.get(tg+'getWebhookInfo',timeout=20)
     if not info.ok or info.json().get('result',{}).get('url')!=HOST+'/telegram':
         raise RuntimeError('Webhook verification failed')

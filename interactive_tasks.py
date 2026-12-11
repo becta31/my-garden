@@ -56,7 +56,10 @@ def main():
             header+='\n'+md_escape(comment)
         send_to_telegram(header)
     else:
-        send_to_telegram('🌿 '+md_escape('Сегодня проверок и подкормок нет.'))
+        header='🌿 '+md_escape('Сегодня проверок и подкормок нет.')+'\n'+build_weather_line(weather)
+        if comment:
+            header+='\n'+md_escape(comment)
+        send_to_telegram(header)
     for pid,key,actions,text,feed in tasks:
         send_task(pid,key,today,actions,md_escape(text),send_to_telegram,feed)
     print(f'{len(tasks)} planned tasks')

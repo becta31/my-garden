@@ -8,11 +8,25 @@
     },
     "citrus_winter": {
       "last_done": "2026-12-11T00:48:23.825330+00:00"
+    },
+    "osmocote_bloom": {
+      "last_done": "2026-12-11T00:00:00+03:00",
+      "datePrecision": "day",
+      "doseGrams": 0.75,
+      "soilVolumeLiters": 0.377,
+      "confirmed": true
     }
   },
   "adenium-young": {
     "osmocote_high_k": {
       "last_done": "2026-03-12T08:00:00+00:00"
+    },
+    "osmocote_bloom": {
+      "last_done": "2026-12-11T00:00:00+03:00",
+      "datePrecision": "day",
+      "doseGrams": 0.6,
+      "soilVolumeLiters": 0.4,
+      "confirmed": true
     }
   },
   "cactus-seeds": {
@@ -29,6 +43,13 @@
     },
     "mkf": {
       "last_done": "2026-08-15T06:20:43.646297+00:00"
+    },
+    "osmocote_bloom": {
+      "last_done": "2026-12-11T00:00:00+03:00",
+      "datePrecision": "day",
+      "doseGrams": 2.12,
+      "soilVolumeLiters": 1.42,
+      "confirmed": true
     }
   },
   "orchid-ok": {
@@ -44,11 +65,25 @@
   "zamioculcas": {
     "succulent_feed": {
       "last_done": "2026-08-27T17:05:59.762952+00:00"
+    },
+    "osmocote_bloom": {
+      "last_done": "2026-12-11T00:00:00+03:00",
+      "datePrecision": "day",
+      "doseGrams": 2.4,
+      "soilVolumeLiters": 1.6,
+      "confirmed": true
     }
   },
   "nolina": {
     "succulent_feed": {
       "last_done": "2026-06-25T08:47:32.907622+00:00"
+    },
+    "osmocote_bloom": {
+      "last_done": "2026-12-11T00:00:00+03:00",
+      "datePrecision": "day",
+      "doseGrams": 2.4,
+      "soilVolumeLiters": 1.6,
+      "confirmed": true
     }
   },
   "aloe": {

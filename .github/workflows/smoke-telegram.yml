@@ -1,36 +1,52 @@
 name: Test Garden Telegram delivery
 on:
   workflow_dispatch:
+    inputs:
+      all_plants:
+        description: Send link-preview test cards for all 14 plant groups
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Send a harmless test button
+      - run: pip install -r requirements.txt
+      - name: Send link-preview test cards without care history
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALL_PLANTS: ${{ inputs.all_plants }}
         run: |
           python - <<'PY'
-          import os, json, urllib.request, urllib.error
-          root='https://api.telegram.org/bot'+os.environ['TELEGRAM_TOKEN']+'/'
-          def call(method, body):
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(root+method,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=20) as r:
-                      data=json.load(r)
-              except Exception as e:
-                  raise SystemExit(f'Telegram {method} failed: {type(e).__name__}') from None
-              if not data.get('ok'):
-                  raise SystemExit(f'Telegram {method} rejected')
-              return data['result']
-          info=call('getWebhookInfo',{})
-          if info.get('url')!='https://my-garden-bot.becta31.workers.dev/telegram':
+          import os, requests
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          from interactive import make_buttons
+          from send_tasks import load_plants
+          from smoke_notification import build_smoke_card, TEST_ID
+          from telegram_client import send_plant_to_telegram
+
+          tg = 'https://api.telegram.org/bot' + os.environ['TELEGRAM_TOKEN'] + '/'
+          info = requests.get(tg + 'getWebhookInfo', timeout=20).json()
+          if not info.get('ok') or info.get('result', {}).get('url') != 'https://my-garden-bot.becta31.workers.dev/telegram':
               raise SystemExit('Expected webhook is not registered')
           print('Webhook registration verified')
-          call('sendMessage',{'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':'🧪 Тест связи садового бота. Нажмите кнопку один раз. Ответ «Недействительное напоминание» означает, что обработчик доступен. Полив и подкормка не записываются.','reply_markup':{'inline_keyboard':[[{'text':'Проверить связь (без записи ухода)','callback_data':'s:000000000000000000000000'}]]}})
-          print('Telegram accepted test message')
+
+          plants = load_plants()
+          month = datetime.now(timezone.utc).astimezone(ZoneInfo('Europe/Moscow')).month
+          buttons = make_buttons(['w', 'm', 's'], TEST_ID)
+          targets = plants if os.environ.get('ALL_PLANTS', 'true') == 'true' else [next(p for p in plants if p['id'] == 'violets')]
+          for plant in targets:
+              label = f"🧪 ТЕСТ · {plant['name']} · без записи ухода"
+              text, preview_url = build_smoke_card(plant, month, label=label, cache_key='smoke-manual')
+              res = send_plant_to_telegram(text, buttons, plant['id'], preview_url=preview_url)
+              if not isinstance(res, dict) or not res.get('link_preview_options'):
+                  raise SystemExit(f"Telegram preview delivery failed for {plant['id']}")
+          print(f'Delivered {len(targets)} link-preview test card(s) without modifying garden history.')
           PY

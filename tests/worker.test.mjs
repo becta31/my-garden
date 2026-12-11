@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import handler,{applyEvent} from '../worker.mjs';
+import fs from 'node:fs';
+import handler,{applyEvent,PLANT_NAMES,renderCardHtml,nextCheck,confirmationText,confirmationPayload} from '../worker.mjs';
 const now=new Date('2026-12-11T22:00:00Z');
 const id='a'.repeat(24);
 function fixture(actions=['w','m','s']){
@@ -44,7 +45,6 @@ test('GitHub CAS conflict retries against fresh snapshot; duplicate no additiona
  }finally{globalThis.fetch=original;}
 });
 
-import {nextCheck,confirmationText,confirmationPayload} from '../worker.mjs';
 test('status displays next watering check and does not duplicate suffix',()=>{
  const task={result:'w',resultAt:'2026-12-12T09:00:00Z',presentation:{nextCheck:'2026-12-15'}};
  const status=confirmationText(task);
@@ -56,6 +56,16 @@ test('status displays next watering check and does not duplicate suffix',()=>{
  assert.deepEqual(edit.body.caption_entities,message.caption_entities);
  assert.equal(confirmationPayload({...message,caption:edit.body.caption},status).body.caption,edit.body.caption);
 });
+test('text card confirmation preserves link_preview_options',()=>{
+ const preview={url:'https://my-garden-bot.becta31.workers.dev/card?p=violets',prefer_small_media:true,show_above_text:true};
+ const message={chat:{id:1},message_id:2,text:'💧 Полив и проверка грунта',link_preview_options:preview};
+ const status=confirmationText({result:'w',resultAt:'2026-12-12T09:00:00Z',presentation:{nextCheck:'2026-12-15'}});
+ const edit=confirmationPayload(message,status);
+ assert.equal(edit.method,'editMessageText');
+ assert.deepEqual(edit.body.link_preview_options,preview);
+ assert.match(edit.body.text,/Полив записан/);
+ assert.equal(confirmationPayload({...message,text:edit.body.text},status).body.text,edit.body.text);
+});
 test('feeding next eligible scheduled date uses full elapsed days and season',()=>{
  assert.equal(nextCheck({result:'f',resultAt:'2026-12-12T09:00:00Z',presentation:{feedInterval:30,feedMonths:[1]}}),'2027-01-12');
  assert.equal(nextCheck({result:'f',resultAt:'2026-12-12T07:00:00Z',presentation:{feedInterval:30,feedMonths:[3]}}),'2027-03-01');
@@ -64,18 +74,40 @@ test('wet/snooze next day Moscow',()=>{
  assert.equal(nextCheck({result:'m',resultAt:'2026-12-12T22:00:00Z'}),'2026-12-14');
  assert.equal(nextCheck({result:'s',resultAt:'2026-12-12T20:30:00Z'}),'2026-12-13');
 });
-test('smoke ID edits real caption path without touching GitHub history',async()=>{
+test('smoke ID edits text link-preview path without touching GitHub history',async()=>{
  const original=globalThis.fetch,calls=[];
+ const preview={url:'https://my-garden-bot.becta31.workers.dev/card?p=violets',prefer_small_media:true,show_above_text:true};
  globalThis.fetch=async(url,opts)=>{
   calls.push({url,body:JSON.parse(opts.body)});
   assert.ok(url.startsWith('https://api.telegram.org/'));
   return Response.json({ok:true});
  };
  try{
-  const r=await handler.fetch(new Request('https://example.org/telegram',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':'secret'},body:JSON.stringify({callback_query:{id:'test',from:{id:1},message:{chat:{id:1},message_id:2,caption:'🧪 ТЕСТ — без записи'},data:'s:'+'0'.repeat(24)}})}),{WEBHOOK_SECRET:'secret',TELEGRAM_CHAT_ID:'1',TELEGRAM_TOKEN:'dummy',GITHUB_TOKEN:'unused'});
+  const r=await handler.fetch(new Request('https://example.org/telegram',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':'secret'},body:JSON.stringify({callback_query:{id:'test',from:{id:1},message:{chat:{id:1},message_id:2,text:'🧪 ТЕСТ · оформление, без записи ухода',link_preview_options:preview},data:'s:'+'0'.repeat(24)}})}),{WEBHOOK_SECRET:'secret',TELEGRAM_CHAT_ID:'1',TELEGRAM_TOKEN:'dummy',GITHUB_TOKEN:'unused'});
   assert.equal(r.status,200);
   assert.equal(await r.text(),'Test OK');
-  assert.match(calls[1].url,/editMessageCaption$/);
-  assert.match(calls[1].body.caption,/без записи/);
+  assert.match(calls[1].url,/editMessageText$/);
+  assert.match(calls[1].body.text,/без записи/);
+  assert.deepEqual(calls[1].body.link_preview_options,preview);
  }finally{globalThis.fetch=original;}
+});
+test('card endpoint renders OpenGraph tags for all 14 plant groups and escapes HTML',async()=>{
+ const plants=JSON.parse(fs.readFileSync(new URL('../plants.json',import.meta.url),'utf8')).plants;
+ assert.equal(plants.length,14);
+ assert.equal(Object.keys(PLANT_NAMES).length,14);
+ for(const plant of plants){
+  assert.equal(PLANT_NAMES[plant.id],plant.name);
+  const res=await handler.fetch(new Request(`https://my-garden-bot.becta31.workers.dev/card?p=${plant.id}&t=${encodeURIComponent('Зимний режим')}&d=${encodeURIComponent('💧 '+plant.waterCheck)}`),{});
+  assert.equal(res.status,200);
+  const html=await res.text();
+  assert.match(html,new RegExp(`property="og:site_name" content="[^"]*`));
+  assert.ok(html.includes(`assets/cards/${plant.id}.jpg`));
+  assert.ok(html.includes('<meta name="twitter:card" content="summary">'));
+ }
+ const missing=await handler.fetch(new Request('https://my-garden-bot.becta31.workers.dev/card?p=unknown'),{});
+ assert.equal(missing.status,404);
+ const escaped=renderCardHtml('https://example.org/card?p=violets&t=%3Cscript%3E&d=a%26b');
+ assert.ok(!escaped.includes('<script>'));
+ assert.ok(escaped.includes('&lt;script&gt;'));
+ assert.ok(escaped.includes('a&amp;b'));
 });

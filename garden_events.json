@@ -90,7 +90,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-26"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-12T00:57:20.265Z"
     },
     "6e4a6485e7f43acd829ddc9c": {
       "plant": "faucaria",
@@ -121,7 +123,8 @@
     "water:violets": "2026-12-13",
     "water:orchid-ok": "2026-12-13",
     "water:echeveria": "2026-12-13",
-    "water:faucaria": "2026-12-13"
+    "water:faucaria": "2026-12-13",
+    "water:haworthia": "2026-12-13"
   },
   "weather": {
     "temp": -9,

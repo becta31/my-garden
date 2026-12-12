@@ -135,7 +135,7 @@
   },
   "broadcasts": {
     "2026-12-12": {
-      "header": "reserved"
+      "header": "sent"
     }
   }
 }

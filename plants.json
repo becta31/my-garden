@@ -236,11 +236,11 @@
         "dormantIntervalDays": 7,
         "volumeMode": "indicative",
         "volumeMl": {
-          "min": 20,
+          "min": 25,
           "max": 40
         }
       },
-      "soilVolumeLiters": 0.2
+      "soilVolumeLiters": 0.25
     },
     {
       "id": "violets",
@@ -412,7 +412,7 @@
         "dormantIntervalDays": 7,
         "volumeMode": "dormant"
       },
-      "soilVolumeLiters": 1.5
+      "soilVolumeLiters": 0.85
     },
     {
       "id": "zamioculcas",
@@ -540,7 +540,7 @@
     },
     {
       "id": "aloe",
-      "name": "Алоэ",
+      "name": "Алоэ вера",
       "category": "succulent",
       "location": "Светлое окно",
       "waterFreq": 10,

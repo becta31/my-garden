@@ -17,7 +17,7 @@ export const PLANT_NAMES = {
   'gloxinia': 'Глоксиния',
   'zamioculcas': 'Замиокулькас',
   'nolina': 'Нолина (Бокарнея)',
-  'aloe': 'Алоэ',
+  'aloe': 'Алоэ вера',
   'anacampseros': 'Анакампсерос',
   'echeveria': 'Эхеверии (2 горшка)',
   'haworthia': 'Хавортия',

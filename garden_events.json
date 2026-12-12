@@ -12,7 +12,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-19"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-12T00:56:05.869Z"
     },
     "822bf6fea50fdbcfaf140ceb": {
       "plant": "violets",
@@ -99,7 +101,13 @@
       }
     }
   },
-  "waterings": [],
+  "waterings": [
+    {
+      "id": "a40fd5d29a0814052a7b3f05",
+      "plant": "pomegranate-mini",
+      "at": "2026-12-12T00:56:05.869Z"
+    }
+  ],
   "feedings": [],
   "deferrals": {},
   "weather": {

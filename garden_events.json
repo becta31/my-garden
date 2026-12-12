@@ -69,6 +69,20 @@
       "presentation": {
         "nextCheck": "2026-12-26"
       }
+    },
+    "6a02e06a4363657bdb4f1edb": {
+      "plant": "haworthia",
+      "key": "water:haworthia",
+      "day": "2026-12-12",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-26"
+      }
     }
   },
   "waterings": [],

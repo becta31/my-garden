@@ -41,6 +41,20 @@
       "presentation": {
         "nextCheck": "2026-12-17"
       }
+    },
+    "d4a14b3f1abbf7bb8d2f7059": {
+      "plant": "anacampseros",
+      "key": "water:anacampseros",
+      "day": "2026-12-12",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-26"
+      }
     }
   },
   "waterings": [],

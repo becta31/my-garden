@@ -9,7 +9,12 @@ from rules import get_feed_due_status
 from interactive import read_state, effective_history, due_override, mutate
 from scheduler import Broadcast, delivery_day
 from check_interactive import active
-from notification_format import next_water_check, season_title, card_description, card_preview_url
+from notification_format import next_water_check, season_title, card_description, card_preview_url, water_card_description
+
+def daily_comment(tasks, weather, month, delta, plants, water_ids, feed_ids):
+    if not tasks:
+        return 'Поддерживайте привычный режим освещения и защищайте растения от сквозняков.'
+    return get_ai_comment(build_ai_prompt(weather,month,delta,plants,water_ids,feed_ids)) or weather_comment_fallback(weather,month,delta)
 
 def main():
     now=datetime.now(timezone.utc)
@@ -74,20 +79,7 @@ def main():
             info='🧪 Osmocote: проверить действие'
         else:
             info='🧪 Подкормка: не назначена'
-        watering=p.get('watering',{})
-        amount=watering.get('volumeMl')
-        pots=watering.get('potVolumesMl')
-        volume=p.get('soilVolumeLiters')
-        detail=''
-        if volume is not None:
-            detail='\nГрунт: '+(' + '.join(str(v) for v in pots) if pots else str(round(volume*1000)))+' мл.'
-        if amount:
-            detail+='\nПри необходимости: ориентир '+str(amount['min'])+'–'+str(amount['max'])+' мл'+(' на горшок' if pots else '')+'. Поливать постепенно, учитывать фактическое увлажнение.'
-        elif watering.get('volumeMode')=='flush':
-            detail+='\nПролить субстрат при необходимости, дать воде стечь.'
-        elif watering.get('volumeMode')=='dormant':
-            detail+='\nВ покое фиксированный объём не назначается.'
-        water_desc=card_description('💧 '+p['waterCheck']+detail,info)
+        water_desc=water_card_description(p,info)
         water_url=card_preview_url(pid,season_title(local.month),water_desc,cache_key=today)
         water_cards.append((pid,key,['w','m','s'],'💧 Полив и проверка грунта',None,{'nextCheck':next_water_check(p,today)},water_url))
     plant_order={p['id']:idx for idx,p in enumerate(plants)}
@@ -96,7 +88,7 @@ def main():
     prev=state.get('weather',{}).get('temp',load_last_temp())
     temp=weather.get('temp')
     delta=temp-prev if temp is not None and prev is not None else None
-    comment=get_ai_comment(build_ai_prompt(weather,local.month,delta,plants,water_ids,feed_ids)) or weather_comment_fallback(weather,local.month,delta)
+    comment = daily_comment(tasks, weather, local.month, delta, plants, water_ids, feed_ids)
     if temp is not None:
         def update_weather(s):
             s['weather']={'temp':temp,'saved_at':now.isoformat()}

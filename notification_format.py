@@ -53,3 +53,20 @@ def plant_card(plant, primary, feed_info=None):
     if len("\n".join(lines)) > 850:
         raise ValueError("Plant caption exceeds safe budget")
     return "\n".join(lines)
+
+
+def water_card_description(p, info):
+    watering=p.get('watering',{})
+    amount=watering.get('volumeMl')
+    pots=watering.get('potVolumesMl')
+    volume=p.get('soilVolumeLiters')
+    detail=''
+    if volume is not None:
+        detail='\nГрунт: '+(' + '.join(str(v) for v in pots) if pots else str(round(volume*1000)))+' мл.'
+    if amount:
+        detail+='\nПри необходимости: ориентир '+str(amount['min'])+'–'+str(amount['max'])+' мл'+(' на горшок' if pots else '')+'. Поливать постепенно, учитывать фактическое увлажнение.'
+    elif watering.get('volumeMode')=='flush':
+        detail+='\nПролить субстрат при необходимости, дать воде стечь.'
+    elif watering.get('volumeMode')=='dormant':
+        detail+='\nВ покое фиксированный объём не назначается.'
+    return card_description('💧 '+p['waterCheck']+detail,info)

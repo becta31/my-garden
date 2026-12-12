@@ -1,15 +1,13 @@
 name: Garden Reminder
 
 on:
-  schedule:
-    - cron: '0 8 * * *'
   repository_dispatch:
     types: [garden-reminder-cron, garden-reminder-probe]
   workflow_dispatch:
 
 jobs:
   notify:
-    if: github.event_name == 'schedule' || github.event.action == 'garden-reminder-cron'
+    if: github.event.action == 'garden-reminder-cron'
     runs-on: ubuntu-latest
     concurrency:
       group: garden-reminder
@@ -34,11 +32,7 @@ jobs:
           CITY_NAME: ${{ secrets.CITY_NAME }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SCHEDULE_DAY: ${{ github.event.client_payload.day }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            unset SCHEDULE_DAY
-          fi
-          python interactive_tasks.py
+        run: python interactive_tasks.py
 
   smoke:
     if: github.event_name == 'workflow_dispatch' || github.event.action == 'garden-reminder-probe'

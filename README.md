@@ -151,9 +151,20 @@ pip install requests
 ### Интерактивные напоминания
 Старые `history.json`, `feed_history.json` и `plants.json` остаются без миграции. Новые напоминания и факты сохраняются отдельно в `garden_events.json` (reminders, waterings, feedings, deferrals). Взаимоисключающие кнопки записываются атомарно по SHA файла с повторным чтением при конфликте. Кнопка просроченного сообщения не изменяет историю. Группа растений подтверждается целиком, а подкормка — отдельно для каждого препарата. Влажный грунт или перенос назначают проверку на следующий день Москвы. Истечение Osmocote требует подтверждения окончания действия; до него обычная подкормка заблокирована.
 
-Развертывание: workflow **Deploy Garden Worker** использует существующие GitHub Secrets TELEGRAM_TOKEN, TELEGRAM_CHAT_ID и дополнительные CLOUDFLARE_API_TOKEN (только данный Worker), GARDEN_GITHUB_TOKEN (fine-grained, только данный репозиторий, Contents read/write). Генерируется случайный WEBHOOK_SECRET; передается только Cloudflare и Telegram. Планировщик автоматически выбирает интерактивный режим после проверки webhook и /health. Переменная INTERACTIVE_ENABLED=false отключает его, true требует активного webhook. Cron остается 08:00 UTC (11:00 MSK).
+Развертывание: workflow **Deploy Garden Worker** использует существующие GitHub Secrets TELEGRAM_TOKEN, TELEGRAM_CHAT_ID и дополнительные CLOUDFLARE_API_TOKEN (только данный Worker), GARDEN_GITHUB_TOKEN (fine-grained, только данный репозиторий, Contents read/write). Генерируется случайный WEBHOOK_SECRET; передается только Cloudflare и Telegram. Перед автоматической рассылкой бот проверяет регистрацию webhook и доступность Worker.
 
 Проверка: `node --test tests/worker.test.mjs` и `python -m unittest discover -s tests -v`.
+
+### Расписание рассылки
+
+Cloudflare Cron Trigger из `wrangler.toml` запускает Worker в 08:00, 08:03, 08:06, 08:09 и 08:12 UTC. Worker вызывает `repository_dispatch` с московской датой, а **Garden Reminder** выполняет существующий расчёт на Python. Каждый автоматический запрос отправки проверяет окно от 11:00:00 до 11:15:00 МСК, правая граница исключена.
+
+Дневная сводка и карточки резервируются по дате через существующую запись по SHA в `garden_events.json`. Явно отклонённую карточку можно повторить при следующем запуске. Если результат запроса к Telegram неизвестен, резервирование сохраняется и повторной отправки этой карточки не будет. Остальные карточки обрабатываются независимо.
+
+Ручной **Run workflow** в Garden Reminder отправляет одну карточку «ТЕСТ» с зарезервированным идентификатором. Нажатия её кнопок не записывают уход.
+
+Для отката верните строку `schedule` из предыдущего коммита, сохранив проверку окна в Python, затем установите `crons = []` в `wrangler.toml`. После обновления файла workflow **Deploy Garden Worker** удалит этот триггер Cloudflare. На переходе оба источника используют общий журнал резервирований.
+
 
 ### Compact Telegram cards
 - The 14 original plant illustrations in `assets/thumbs/` are 64×64 JPEG files. Telegram receives them as a document with an explicitly uploaded thumbnail (not a full-width photo); the app controls the displayed tile size.

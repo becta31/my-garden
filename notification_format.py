@@ -64,9 +64,14 @@ def water_card_description(p, info):
     if volume is not None:
         detail='\nГрунт: '+(' + '.join(str(v) for v in pots) if pots else str(round(volume*1000)))+' мл.'
     if amount:
-        detail+='\nПри необходимости: ориентир '+str(amount['min'])+'–'+str(amount['max'])+' мл'+(' на горшок' if pots else '')+'. Поливать постепенно, учитывать фактическое увлажнение.'
+        detail+='\nПолив при необходимости: '+str(amount['min'])+'–'+str(amount['max'])+' мл'+(' на горшок' if pots else '')+' (ориентир).'
     elif watering.get('volumeMode')=='flush':
         detail+='\nПролить субстрат при необходимости, дать воде стечь.'
     elif watering.get('volumeMode')=='dormant':
         detail+='\nВ покое фиксированный объём не назначается.'
     return card_description('💧 '+p['waterCheck']+detail,info)
+
+
+def blocked_feed_description(until):
+    day = date.fromisoformat(until).strftime('%d.%m.%Y')
+    return f'🧪 Подкормка не требуется до {day} включительно (Osmocote).'

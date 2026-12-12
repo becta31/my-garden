@@ -74,7 +74,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-26"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-12T00:56:36.399Z"
     },
     "6a02e06a4363657bdb4f1edb": {
       "plant": "haworthia",
@@ -115,7 +117,8 @@
   "feedings": [],
   "deferrals": {
     "water:violets": "2026-12-13",
-    "water:orchid-ok": "2026-12-13"
+    "water:orchid-ok": "2026-12-13",
+    "water:echeveria": "2026-12-13"
   },
   "weather": {
     "temp": -9,

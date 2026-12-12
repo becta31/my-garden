@@ -9,7 +9,7 @@ from rules import get_feed_due_status
 from interactive import read_state, effective_history, due_override, mutate
 from scheduler import Broadcast, delivery_day
 from check_interactive import active
-from notification_format import next_water_check, season_title, card_description, card_preview_url, water_card_description
+from notification_format import next_water_check, season_title, card_description, card_preview_url, water_card_description, blocked_feed_description
 
 def daily_comment(tasks, weather, month, delta, plants, water_ids, feed_ids):
     if not tasks:
@@ -74,7 +74,7 @@ def main():
         if any(plant_id==pid for plant_id,_ in feed_ids):
             info='🧪 Подкормка: назначена отдельной карточкой'
         elif p.get('feedBlockedUntil') and today<=p['feedBlockedUntil']:
-            info='🧪 Osmocote: до '+p['feedBlockedUntil']
+            info=blocked_feed_description(p['feedBlockedUntil'])
         elif p.get('feedBlockedUntil') and any(t[1]=='osmo:'+pid for t in tasks):
             info='🧪 Osmocote: проверить действие'
         else:

@@ -135,7 +135,8 @@
   },
   "broadcasts": {
     "2026-12-12": {
-      "header": "sent"
+      "header": "sent",
+      "complete": true
     }
   }
 }

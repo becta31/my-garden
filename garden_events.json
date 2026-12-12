@@ -104,7 +104,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-26"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-12T00:57:09.454Z"
     }
   },
   "waterings": [
@@ -118,7 +120,8 @@
   "deferrals": {
     "water:violets": "2026-12-13",
     "water:orchid-ok": "2026-12-13",
-    "water:echeveria": "2026-12-13"
+    "water:echeveria": "2026-12-13",
+    "water:faucaria": "2026-12-13"
   },
   "weather": {
     "temp": -9,

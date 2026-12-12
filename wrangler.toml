@@ -1,3 +1,6 @@
 name = "my-garden-bot"
 main = "worker.mjs"
 compatibility_date = "2026-12-11"
+
+[triggers]
+crons = []

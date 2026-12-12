@@ -148,13 +148,54 @@ async function telegram(env,method,body){
   const data=await r.json();
   if(!r.ok || !data.ok) throw Error(data.description==='Bad Request: message is not modified'?'message is not modified':'Telegram request failed');
 }
-export default {async fetch(request,env){
+const reminderCron = '0,3,6,9,12 8 * * *';
+const dispatchEndpoint = 'https://api.github.com/repos/becta31/my-garden/dispatches';
+
+export function scheduleDay(scheduledTime, now) {
+  const planned = new Date(scheduledTime);
+  const day = moscowDay(planned);
+  if (planned.getUTCHours() !== 8 || ![0, 3, 6, 9, 12].includes(planned.getUTCMinutes())) return null;
+  if (now.getUTCHours() !== 8 || now.getUTCMinutes() >= 15 || moscowDay(now) !== day || +now < scheduledTime) return null;
+  return day;
+}
+
+async function dispatchReminder(env, event, payload) {
+  const response = await fetch(dispatchEndpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer '+env.GITHUB_TOKEN,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'garden-worker',
+    },
+    body: JSON.stringify({event_type: event, client_payload: payload}),
+  });
+  if (response.status !== 204) throw Error('GitHub dispatch HTTP '+response.status);
+}
+
+export default {
+async scheduled(controller, env) {
+  if (controller.cron !== reminderCron) return;
+  const day = scheduleDay(controller.scheduledTime, new Date());
+  if (day) await dispatchReminder(env, 'garden-reminder-cron', {day});
+},
+async fetch(request,env){
   const path=new URL(request.url).pathname;
   if(path==='/health') return Response.json({version:1,configured:Boolean(env.TELEGRAM_TOKEN&&env.TELEGRAM_CHAT_ID&&env.GITHUB_TOKEN&&env.WEBHOOK_SECRET)});
   if(path==='/card' && (request.method==='GET'||request.method==='HEAD')){
     const html=renderCardHtml(request.url);
     if(!html) return new Response('Not found',{status:404});
     return new Response(request.method==='HEAD'?null:html,{status:200,headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}});
+  }
+  if(path==='/internal/schedule-probe' && request.method==='POST') {
+    if(!env.WEBHOOK_SECRET || request.headers.get('X-Telegram-Bot-Api-Secret-Token')!==env.WEBHOOK_SECRET) return new Response('Forbidden',{status:403});
+    try {
+      await dispatchReminder(env, 'garden-reminder-probe', {});
+      return new Response(null,{status:204});
+    } catch (error) {
+      console.error(String(error));
+      return new Response('GitHub dispatch failed',{status:502});
+    }
   }
   if(path!=='/telegram' || request.method!=='POST') return new Response('Not found',{status:404});
   if(!env.WEBHOOK_SECRET || request.headers.get('X-Telegram-Bot-Api-Secret-Token')!==env.WEBHOOK_SECRET) return new Response('Forbidden',{status:403});

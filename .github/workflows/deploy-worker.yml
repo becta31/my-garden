@@ -1,13 +1,20 @@
 name: Deploy Garden Worker
 on:
+  push:
+    branches: [main]
+    paths: [worker.mjs, wrangler.toml]
   workflow_dispatch:
     inputs:
       notification_smoke:
         description: Send and verify test notification without care history
         type: boolean
         default: false
+      scheduler_probe:
+        description: Dispatch the safe scheduler test from the deployed Worker
+        type: boolean
+        default: false
 concurrency:
-  group: garden-reminder
+  group: garden-worker-deploy
   cancel-in-progress: false
 permissions:
   contents: read
@@ -26,9 +33,14 @@ jobs:
       - run: node --test tests/worker.test.mjs && python -m unittest discover -s tests -v
       - name: Deploy and register webhook
         env:
-          RUN_NOTIFICATION_SMOKE: ${{ inputs.notification_smoke }}
+          RUN_NOTIFICATION_SMOKE: ${{ inputs.notification_smoke || github.event_name == 'push' }}
+          RUN_SCHEDULER_PROBE: ${{ inputs.scheduler_probe || github.event_name == 'push' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           GARDEN_GITHUB_TOKEN: ${{ secrets.GARDEN_GITHUB_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python deploy_worker.py
+      - name: Apply and verify Cloudflare Cron Triggers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python deploy_worker.py --schedule-only

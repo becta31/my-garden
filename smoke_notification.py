@@ -92,3 +92,29 @@ def run_smoke(secret, all_plants=False):
         if not isinstance(preview, dict) or not preview.get("link_preview_options"):
             raise RuntimeError(f"Smoke: preview delivery failed for {plant['id']}")
     print(f"Interactive preview delivered ({len(targets)} plant(s), test only)", flush=True)
+
+
+def run_delivery_smoke():
+    before = state_sha()
+    plant = next(p for p in load_plants() if p["id"] == "violets")
+    month = datetime.now(timezone.utc).astimezone(ZoneInfo("Europe/Moscow")).month
+    buttons = make_buttons(["w", "m", "s"], TEST_ID)
+    text, url = build_smoke_card(plant, month, label="🧪 ТЕСТ · новый планировщик · без записи ухода")
+    msg = send_plant_to_telegram(text, buttons, plant["id"], preview_url=url)
+    if not isinstance(msg, dict) or not msg.get("link_preview_options"):
+        raise RuntimeError("Test delivery failed")
+    if msg.get("reply_markup", {}).get("inline_keyboard") != buttons:
+        raise RuntimeError("Test keyboard verification failed")
+    if str(msg.get("chat", {}).get("id")) != os.environ["TELEGRAM_CHAT_ID"]:
+        raise RuntimeError("Test chat verification failed")
+    if state_sha() != before:
+        raise RuntimeError("Garden event file changed during test")
+    print("Telegram accepted the marked test card. Garden event file SHA unchanged.")
+
+
+if __name__ == "__main__":
+    try:
+        run_delivery_smoke()
+    except Exception as exc:
+        # HTTP exceptions may include the bot token in the URL.
+        raise SystemExit(str(exc) if type(exc) is RuntimeError else type(exc).__name__)

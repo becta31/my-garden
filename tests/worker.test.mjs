@@ -111,3 +111,31 @@ test('card endpoint renders OpenGraph tags for all 14 plant groups and escapes H
  assert.ok(escaped.includes('&lt;script&gt;'));
  assert.ok(escaped.includes('a&amp;b'));
 });
+
+test('scheduled slots map to Moscow day and reject late events', async () => {
+  const { scheduleDay } = await import('../worker.mjs');
+  const times = suffix => new Date('2026-12-12T'+suffix+'Z');
+  assert.equal(scheduleDay(+times('08:00:00'), times('08:00:00')), '2026-12-12');
+  assert.equal(scheduleDay(+times('08:12:00'), times('08:14:59')), '2026-12-12');
+  assert.equal(scheduleDay(+times('08:00:00'), times('08:15:00')), null);
+  assert.equal(scheduleDay(+times('08:01:00'), times('08:01:00')), null);
+  assert.equal(scheduleDay(Date.parse('2026-12-11T08:12:00Z'), times('08:00:00')), null);
+});
+
+test('probe requires the shared secret and only dispatches the test workflow', async () => {
+  const { default: worker } = await import('../worker.mjs');
+  const env = { WEBHOOK_SECRET: 'test-secret', GITHUB_TOKEN: 'test-token' };
+  const makeProbe = headers => new Request('https://example.test/internal/schedule-probe', {method: 'POST', headers});
+  assert.equal((await worker.fetch(makeProbe({}), env)).status, 403);
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    assert.match(url, /\/repos\/becta31\/my-garden\/dispatches$/);
+    assert.deepEqual(JSON.parse(init.body), { event_type: 'garden-reminder-probe', client_payload: {} });
+    return new Response(null, {status: 204});
+  };
+  try {
+    assert.equal((await worker.fetch(makeProbe({'X-Telegram-Bot-Api-Secret-Token': 'test-secret'}), env)).status, 204);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

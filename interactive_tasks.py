@@ -1,22 +1,32 @@
+import os
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from send_tasks import (get_last_event_ts, load_plants, load_history, load_feed_history, get_weather,
     load_last_temp, build_weather_line, build_ai_prompt, weather_comment_fallback,
     get_ai_comment, md_escape, days_since_last_reminder, watering_interval,
-    parse_iso_dt, send_to_telegram)
+    parse_iso_dt)
 from rules import get_feed_due_status
-from interactive import read_state, effective_history, due_override, send_task, mutate
-from telegram_client import send_plant_to_telegram
+from interactive import read_state, effective_history, due_override, mutate
+from scheduler import Broadcast, delivery_day
+from check_interactive import active
 from notification_format import next_water_check, season_title, card_description, card_preview_url
 
 def main():
+    now=datetime.now(timezone.utc)
+    today=delivery_day(now)
+    if today is None or os.environ.get('SCHEDULE_DAY', today) != today:
+        print('Skipped automatic run outside its Moscow delivery window')
+        return
+    state,_=read_state()
+    if state.get('broadcasts',{}).get(today,{}).get('complete'):
+        print('Daily broadcast already complete')
+        return
+    if not active():
+        raise RuntimeError('Interactive webhook is required for scheduled delivery')
     plants=load_plants()
     if not plants:
         raise RuntimeError('No plants')
-    now=datetime.now(timezone.utc)
     local=now.astimezone(ZoneInfo('Europe/Moscow'))
-    today=local.date().isoformat()
-    state,_=read_state()
     history,feeds=effective_history(load_history(),load_feed_history(),state)
     tasks=[]
     water_ids=[]
@@ -83,14 +93,11 @@ def main():
         header='🌿 *План сада — '+md_escape(local.strftime('%d.%m'))+'*\n'+build_weather_line(weather)
         if comment:
             header+='\n'+md_escape(comment)
-        send_to_telegram(header)
     else:
         header='🌿 '+md_escape('Сегодня проверок и подкормок нет.')+'\n'+build_weather_line(weather)
         if comment:
             header+='\n'+md_escape(comment)
-        send_to_telegram(header)
-    for pid,key,actions,text,feed,presentation,preview_url in tasks:
-        send_task(pid,key,today,actions,text,send_plant_to_telegram,feed,presentation,preview_url=preview_url)
+    Broadcast(today).deliver(header,tasks)
     print(f'{len(tasks)} planned tasks')
 if __name__=='__main__':
     main()

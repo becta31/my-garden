@@ -1,5 +1,20 @@
 {
-  "reminders": {},
+  "reminders": {
+    "a40fd5d29a0814052a7b3f05": {
+      "plant": "pomegranate-mini",
+      "key": "water:pomegranate-mini",
+      "day": "2026-12-12",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-19"
+      }
+    }
+  },
   "waterings": [],
   "feedings": [],
   "deferrals": {},

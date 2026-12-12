@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import requests
 from interactive import make_buttons
-from notification_format import card_description, card_preview_url, season_title
+from notification_format import water_card_description, card_preview_url, season_title
 from send_tasks import load_plants
 from telegram_client import send_plant_to_telegram
 
@@ -31,7 +31,7 @@ def build_smoke_card(plant, month, label="🧪 ТЕСТ · оформление,
         if plant.get("feedBlockedUntil")
         else "🧪 Подкормка: не назначена"
     )
-    desc = card_description("💧 " + plant["waterCheck"], feed_info)
+    desc = water_card_description(plant, feed_info)
     url = card_preview_url(plant["id"], season_title(month), desc, cache_key=cache_key)
     return label, url
 

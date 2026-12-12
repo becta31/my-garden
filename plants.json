@@ -53,7 +53,12 @@
           "summer": 2,
           "autumn": 3
         },
-        "dormantIntervalDays": 3
+        "dormantIntervalDays": 3,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 60,
+          "max": 90
+        }
       }
     },
     {
@@ -110,7 +115,12 @@
           "summer": 4,
           "autumn": 7
         },
-        "dormantIntervalDays": 14
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 40,
+          "max": 60
+        }
       }
     },
     {
@@ -164,8 +174,14 @@
           "summer": 7,
           "autumn": 14
         },
-        "dormantIntervalDays": 21
-      }
+        "dormantIntervalDays": 21,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 30,
+          "max": 40
+        }
+      },
+      "soilVolumeLiters": 0.2
     },
     {
       "id": "pomegranate-mini",
@@ -217,8 +233,14 @@
           "summer": 3,
           "autumn": 5
         },
-        "dormantIntervalDays": 7
-      }
+        "dormantIntervalDays": 7,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 20,
+          "max": 40
+        }
+      },
+      "soilVolumeLiters": 0.2
     },
     {
       "id": "violets",
@@ -274,7 +296,12 @@
           "summer": 2,
           "autumn": 3
         },
-        "dormantIntervalDays": 3
+        "dormantIntervalDays": 3,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 200,
+          "max": 300
+        }
       }
     },
     {
@@ -326,8 +353,10 @@
           "summer": 4,
           "autumn": 5
         },
-        "dormantIntervalDays": 5
-      }
+        "dormantIntervalDays": 5,
+        "volumeMode": "flush"
+      },
+      "soilVolumeLiters": 0.6
     },
     {
       "id": "gloxinia",
@@ -380,8 +409,10 @@
           "summer": 3,
           "autumn": 5
         },
-        "dormantIntervalDays": 7
-      }
+        "dormantIntervalDays": 7,
+        "volumeMode": "dormant"
+      },
+      "soilVolumeLiters": 1.5
     },
     {
       "id": "zamioculcas",
@@ -437,7 +468,12 @@
           "summer": 10,
           "autumn": 12
         },
-        "dormantIntervalDays": 14
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 240,
+          "max": 320
+        }
       }
     },
     {
@@ -494,7 +530,12 @@
           "summer": 7,
           "autumn": 10
         },
-        "dormantIntervalDays": 14
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 240,
+          "max": 320
+        }
       }
     },
     {
@@ -548,8 +589,14 @@
           "summer": 7,
           "autumn": 10
         },
-        "dormantIntervalDays": 14
-      }
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 75,
+          "max": 100
+        }
+      },
+      "soilVolumeLiters": 0.5
     },
     {
       "id": "anacampseros",
@@ -603,8 +650,14 @@
           "summer": 7,
           "autumn": 10
         },
-        "dormantIntervalDays": 14
-      }
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 45,
+          "max": 60
+        }
+      },
+      "soilVolumeLiters": 0.3
     },
     {
       "id": "echeveria",
@@ -658,8 +711,18 @@
           "summer": 7,
           "autumn": 10
         },
-        "dormantIntervalDays": 14
-      }
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 30,
+          "max": 40
+        },
+        "potVolumesMl": [
+          200,
+          200
+        ]
+      },
+      "soilVolumeLiters": 0.4
     },
     {
       "id": "haworthia",
@@ -713,8 +776,14 @@
           "summer": 7,
           "autumn": 10
         },
-        "dormantIntervalDays": 14
-      }
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 15,
+          "max": 20
+        }
+      },
+      "soilVolumeLiters": 0.1
     },
     {
       "id": "faucaria",
@@ -768,8 +837,14 @@
           "summer": 7,
           "autumn": 10
         },
-        "dormantIntervalDays": 14
-      }
+        "dormantIntervalDays": 14,
+        "volumeMode": "indicative",
+        "volumeMl": {
+          "min": 15,
+          "max": 20
+        }
+      },
+      "soilVolumeLiters": 0.1
     }
   ]
 }

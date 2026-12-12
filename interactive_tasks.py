@@ -74,7 +74,20 @@ def main():
             info='🧪 Osmocote: проверить действие'
         else:
             info='🧪 Подкормка: не назначена'
-        water_desc=card_description('💧 '+p['waterCheck'],info)
+        watering=p.get('watering',{})
+        amount=watering.get('volumeMl')
+        pots=watering.get('potVolumesMl')
+        volume=p.get('soilVolumeLiters')
+        detail=''
+        if volume is not None:
+            detail='\nГрунт: '+(' + '.join(str(v) for v in pots) if pots else str(round(volume*1000)))+' мл.'
+        if amount:
+            detail+='\nПри необходимости: ориентир '+str(amount['min'])+'–'+str(amount['max'])+' мл'+(' на горшок' if pots else '')+'. Поливать постепенно, учитывать фактическое увлажнение.'
+        elif watering.get('volumeMode')=='flush':
+            detail+='\nПролить субстрат при необходимости, дать воде стечь.'
+        elif watering.get('volumeMode')=='dormant':
+            detail+='\nВ покое фиксированный объём не назначается.'
+        water_desc=card_description('💧 '+p['waterCheck']+detail,info)
         water_url=card_preview_url(pid,season_title(local.month),water_desc,cache_key=today)
         water_cards.append((pid,key,['w','m','s'],'💧 Полив и проверка грунта',None,{'nextCheck':next_water_check(p,today)},water_url))
     plant_order={p['id']:idx for idx,p in enumerate(plants)}

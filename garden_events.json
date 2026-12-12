@@ -83,6 +83,20 @@
       "presentation": {
         "nextCheck": "2026-12-26"
       }
+    },
+    "6e4a6485e7f43acd829ddc9c": {
+      "plant": "faucaria",
+      "key": "water:faucaria",
+      "day": "2026-12-12",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-26"
+      }
     }
   },
   "waterings": [],

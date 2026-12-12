@@ -23,6 +23,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check whether Worker code needs deployment
+        id: worker
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != push ] || ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- worker.mjs; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,6 +42,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/worker.test.mjs && python -m unittest discover -s tests -v
       - name: Deploy and register webhook
+        if: steps.worker.outputs.deploy == 'true'
         env:
           RUN_NOTIFICATION_SMOKE: ${{ inputs.notification_smoke || github.event_name == 'push' }}
           RUN_SCHEDULER_PROBE: ${{ inputs.scheduler_probe || github.event_name == 'push' }}

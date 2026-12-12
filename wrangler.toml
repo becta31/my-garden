@@ -3,4 +3,4 @@ main = "worker.mjs"
 compatibility_date = "2026-12-11"
 
 [triggers]
-crons = []
+crons = ["0,3,6,9,12 8 * * *"]

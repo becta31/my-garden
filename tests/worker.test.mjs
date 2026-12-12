@@ -139,3 +139,23 @@ test('probe requires the shared secret and only dispatches the test workflow', a
     globalThis.fetch = original;
   }
 });
+
+test('scheduled handler dispatches only valid production slots', async t => {
+  const { default: worker } = await import('../worker.mjs');
+  t.mock.timers.enable({apis: ['Date'], now: new Date('2026-12-12T08:03:00Z')});
+  const outgoing = t.mock.method(globalThis, 'fetch', async (_url, init) => {
+    assert.deepEqual(JSON.parse(init.body), {
+      event_type: 'garden-reminder-cron',
+      client_payload: { day: '2026-12-12' },
+    });
+    return new Response(null, {status: 204});
+  });
+  const env = { GITHUB_TOKEN: 'test-token' };
+  const cron = '0,3,6,9,12 8 * * *';
+  const scheduledTime = Date.now();
+  await worker.scheduled({cron, scheduledTime}, env);
+  await worker.scheduled({cron: '* * * * *', scheduledTime}, env);
+  t.mock.timers.setTime(Date.parse('2026-12-12T08:15:00Z'));
+  await worker.scheduled({cron, scheduledTime}, env);
+  assert.equal(outgoing.mock.callCount(), 1);
+});

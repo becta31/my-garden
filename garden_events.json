@@ -44,7 +44,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-17"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-12T00:56:22.699Z"
     },
     "d4a14b3f1abbf7bb8d2f7059": {
       "plant": "anacampseros",
@@ -112,7 +114,8 @@
   ],
   "feedings": [],
   "deferrals": {
-    "water:violets": "2026-12-13"
+    "water:violets": "2026-12-13",
+    "water:orchid-ok": "2026-12-13"
   },
   "weather": {
     "temp": -9,

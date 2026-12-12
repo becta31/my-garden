@@ -28,7 +28,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-15"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-12T00:56:12.842Z"
     },
     "4b93be62e71163c91db78285": {
       "plant": "orchid-ok",
@@ -109,7 +111,9 @@
     }
   ],
   "feedings": [],
-  "deferrals": {},
+  "deferrals": {
+    "water:violets": "2026-12-13"
+  },
   "weather": {
     "temp": -9,
     "saved_at": "2026-12-12T00:55:11.867779+00:00"

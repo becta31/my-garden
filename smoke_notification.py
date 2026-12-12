@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import requests
 from interactive import make_buttons
-from notification_format import water_card_description, card_preview_url, season_title
+from notification_format import water_card_description, card_preview_url, season_title, blocked_feed_description
 from send_tasks import load_plants
 from telegram_client import send_plant_to_telegram
 
@@ -27,7 +27,7 @@ def state_sha():
 
 def build_smoke_card(plant, month, label="🧪 ТЕСТ · оформление, без записи ухода", cache_key=None):
     feed_info = (
-        f"🧪 Osmocote: до {plant['feedBlockedUntil']}"
+        blocked_feed_description(plant["feedBlockedUntil"])
         if plant.get("feedBlockedUntil")
         else "🧪 Подкормка: не назначена"
     )

@@ -172,7 +172,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-27"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-13T10:26:41.831Z"
     },
     "a2ab73f91f362a5bd62d4d0b": {
       "plant": "haworthia",
@@ -214,7 +216,7 @@
   "deferrals": {
     "water:violets": "2026-12-14",
     "water:orchid-ok": "2026-12-14",
-    "water:echeveria": "2026-12-13",
+    "water:echeveria": "2026-12-14",
     "water:faucaria": "2026-12-13",
     "water:haworthia": "2026-12-13",
     "water:anacampseros": "2026-12-14"

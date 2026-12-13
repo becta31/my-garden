@@ -140,7 +140,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-18"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-13T10:26:29.118Z"
     },
     "c7f3e00a0e081828d494d98f": {
       "plant": "anacampseros",
@@ -209,7 +211,7 @@
   "feedings": [],
   "deferrals": {
     "water:violets": "2026-12-14",
-    "water:orchid-ok": "2026-12-13",
+    "water:orchid-ok": "2026-12-14",
     "water:echeveria": "2026-12-13",
     "water:faucaria": "2026-12-13",
     "water:haworthia": "2026-12-13",

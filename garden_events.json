@@ -156,7 +156,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-27"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-13T10:26:36.731Z"
     },
     "26ee0b01df46701fa564c50b": {
       "plant": "echeveria",
@@ -215,7 +217,7 @@
     "water:echeveria": "2026-12-13",
     "water:faucaria": "2026-12-13",
     "water:haworthia": "2026-12-13",
-    "water:anacampseros": "2026-12-13"
+    "water:anacampseros": "2026-12-14"
   },
   "weather": {
     "temp": -4,

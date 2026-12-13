@@ -124,7 +124,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-16"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-13T10:26:19.897Z"
     },
     "b3b128b24cd85b59ac5b1f90": {
       "plant": "orchid-ok",
@@ -206,7 +208,7 @@
   ],
   "feedings": [],
   "deferrals": {
-    "water:violets": "2026-12-13",
+    "water:violets": "2026-12-14",
     "water:orchid-ok": "2026-12-13",
     "water:echeveria": "2026-12-13",
     "water:faucaria": "2026-12-13",

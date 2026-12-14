@@ -235,6 +235,20 @@
       "presentation": {
         "nextCheck": "2026-12-17"
       }
+    },
+    "f742f018b380cfa4941189d2": {
+      "plant": "orchid-ok",
+      "key": "water:orchid-ok",
+      "day": "2026-12-14",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-19"
+      }
     }
   },
   "waterings": [

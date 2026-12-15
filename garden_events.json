@@ -378,7 +378,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-29"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-15T12:37:44.451Z"
     },
     "bfbce9f7cf07d91aabe143b8": {
       "plant": "echeveria",
@@ -438,14 +440,18 @@
       "id": "60583883c64042e1d7f3def6",
       "plant": "orchid-ok",
       "at": "2026-12-15T09:32:45.398Z"
+    },
+    {
+      "id": "47f0636c4f0cc2f8ab866ee4",
+      "plant": "anacampseros",
+      "at": "2026-12-15T12:37:44.451Z"
     }
   ],
   "feedings": [],
   "deferrals": {
     "water:echeveria": "2026-12-14",
     "water:faucaria": "2026-12-14",
-    "water:haworthia": "2026-12-14",
-    "water:anacampseros": "2026-12-14"
+    "water:haworthia": "2026-12-14"
   },
   "weather": {
     "temp": -6,

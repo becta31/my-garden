@@ -332,7 +332,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-25"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-15T13:00:08.586Z"
     },
     "bd1bc441c42f39e8440490f5": {
       "plant": "violets",
@@ -466,6 +468,11 @@
       "id": "69428daf1f45128420bb92ea",
       "plant": "faucaria",
       "at": "2026-12-15T12:41:10.069Z"
+    },
+    {
+      "id": "973fe12e4eaad2b1f8dd7eb5",
+      "plant": "adenium-young",
+      "at": "2026-12-15T13:00:08.586Z"
     }
   ],
   "feedings": [],

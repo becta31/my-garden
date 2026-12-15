@@ -375,6 +375,20 @@
       "presentation": {
         "nextCheck": "2026-12-29"
       }
+    },
+    "bfbce9f7cf07d91aabe143b8": {
+      "plant": "echeveria",
+      "key": "water:echeveria",
+      "day": "2026-12-15",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-29"
+      }
     }
   },
   "waterings": [

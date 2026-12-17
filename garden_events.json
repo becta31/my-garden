@@ -444,7 +444,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-20"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-17T08:56:52.168Z"
     }
   },
   "waterings": [
@@ -490,7 +492,9 @@
     }
   ],
   "feedings": [],
-  "deferrals": {},
+  "deferrals": {
+    "water:citrus-group": "2026-12-18"
+  },
   "weather": {
     "temp": -3,
     "saved_at": "2026-12-17T08:00:32.051710+00:00"

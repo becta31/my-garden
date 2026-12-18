@@ -460,7 +460,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-21"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-18T08:49:55.002Z"
     },
     "44a27fd5cd04e5aa50030e75": {
       "plant": "violets",
@@ -528,7 +530,7 @@
   ],
   "feedings": [],
   "deferrals": {
-    "water:citrus-group": "2026-12-18"
+    "water:citrus-group": "2026-12-19"
   },
   "weather": {
     "temp": 2,

@@ -461,6 +461,20 @@
       "presentation": {
         "nextCheck": "2026-12-21"
       }
+    },
+    "44a27fd5cd04e5aa50030e75": {
+      "plant": "violets",
+      "key": "water:violets",
+      "day": "2026-12-18",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-21"
+      }
     }
   },
   "waterings": [

@@ -474,7 +474,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-21"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-18T08:49:46.646Z"
     }
   },
   "waterings": [
@@ -517,6 +519,11 @@
       "id": "973fe12e4eaad2b1f8dd7eb5",
       "plant": "adenium-young",
       "at": "2026-12-15T13:00:08.586Z"
+    },
+    {
+      "id": "44a27fd5cd04e5aa50030e75",
+      "plant": "violets",
+      "at": "2026-12-18T08:49:46.646Z"
     }
   ],
   "feedings": [],

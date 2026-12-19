@@ -492,7 +492,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-22"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-19T09:23:31.084Z"
     },
     "aaf572c0bcc887d69d921be9": {
       "plant": "pomegranate-mini",
@@ -568,12 +570,15 @@
       "id": "44a27fd5cd04e5aa50030e75",
       "plant": "violets",
       "at": "2026-12-18T08:49:46.646Z"
+    },
+    {
+      "id": "6a2d5a491ea32cf736a7b34c",
+      "plant": "citrus-group",
+      "at": "2026-12-19T09:23:31.084Z"
     }
   ],
   "feedings": [],
-  "deferrals": {
-    "water:citrus-group": "2026-12-19"
-  },
+  "deferrals": {},
   "weather": {
     "temp": 0,
     "saved_at": "2026-12-19T08:00:35.782678+00:00"

@@ -508,7 +508,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-26"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-19T09:24:00.117Z"
     },
     "471803c868d8f9cb9c05337d": {
       "plant": "zamioculcas",
@@ -575,6 +577,11 @@
       "id": "6a2d5a491ea32cf736a7b34c",
       "plant": "citrus-group",
       "at": "2026-12-19T09:23:31.084Z"
+    },
+    {
+      "id": "aaf572c0bcc887d69d921be9",
+      "plant": "pomegranate-mini",
+      "at": "2026-12-19T09:24:00.117Z"
     }
   ],
   "feedings": [],

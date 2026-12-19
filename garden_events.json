@@ -507,6 +507,20 @@
       "presentation": {
         "nextCheck": "2026-12-26"
       }
+    },
+    "471803c868d8f9cb9c05337d": {
+      "plant": "zamioculcas",
+      "key": "water:zamioculcas",
+      "day": "2026-12-19",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2027-01-02"
+      }
     }
   },
   "waterings": [

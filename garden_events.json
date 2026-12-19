@@ -524,7 +524,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-02"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-19T09:36:47.953Z"
     }
   },
   "waterings": [
@@ -582,6 +584,11 @@
       "id": "aaf572c0bcc887d69d921be9",
       "plant": "pomegranate-mini",
       "at": "2026-12-19T09:24:00.117Z"
+    },
+    {
+      "id": "471803c868d8f9cb9c05337d",
+      "plant": "zamioculcas",
+      "at": "2026-12-19T09:36:47.953Z"
     }
   ],
   "feedings": [],

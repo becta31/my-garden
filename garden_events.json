@@ -540,7 +540,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-25"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-20T18:25:43.239Z"
     },
     "6d2d01eb0a814417bb14295f": {
       "plant": "nolina",
@@ -620,7 +622,9 @@
     }
   ],
   "feedings": [],
-  "deferrals": {},
+  "deferrals": {
+    "water:orchid-ok": "2026-12-21"
+  },
   "weather": {
     "temp": 0,
     "saved_at": "2026-12-20T08:00:37.549707+00:00"

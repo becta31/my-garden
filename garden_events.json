@@ -556,7 +556,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-03"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-20T18:25:51.563Z"
     }
   },
   "waterings": [
@@ -619,6 +621,11 @@
       "id": "471803c868d8f9cb9c05337d",
       "plant": "zamioculcas",
       "at": "2026-12-19T09:36:47.953Z"
+    },
+    {
+      "id": "6d2d01eb0a814417bb14295f",
+      "plant": "nolina",
+      "at": "2026-12-20T18:25:51.563Z"
     }
   ],
   "feedings": [],

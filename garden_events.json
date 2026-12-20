@@ -541,6 +541,20 @@
       "presentation": {
         "nextCheck": "2026-12-25"
       }
+    },
+    "6d2d01eb0a814417bb14295f": {
+      "plant": "nolina",
+      "key": "water:nolina",
+      "day": "2026-12-20",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2027-01-03"
+      }
     }
   },
   "waterings": [

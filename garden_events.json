@@ -620,7 +620,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-04"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-21T08:01:56.648Z"
     }
   },
   "waterings": [
@@ -703,6 +705,11 @@
       "id": "2e70b55309c34844f17c54b8",
       "plant": "gloxinia",
       "at": "2026-12-21T08:01:50.737Z"
+    },
+    {
+      "id": "fdaf544b09d91933e63e426e",
+      "plant": "aloe",
+      "at": "2026-12-21T08:01:56.648Z"
     }
   ],
   "feedings": [],

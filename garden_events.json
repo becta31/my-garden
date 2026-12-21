@@ -572,7 +572,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-24"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-21T08:01:34.406Z"
     },
     "e787299c65edfc3727d62b5b": {
       "plant": "orchid-ok",
@@ -682,6 +684,11 @@
       "id": "6d2d01eb0a814417bb14295f",
       "plant": "nolina",
       "at": "2026-12-20T18:25:51.563Z"
+    },
+    {
+      "id": "95136799e1333eb7c83a6d3d",
+      "plant": "violets",
+      "at": "2026-12-21T08:01:34.406Z"
     }
   ],
   "feedings": [],

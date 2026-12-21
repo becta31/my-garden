@@ -604,7 +604,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-28"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-21T08:01:50.737Z"
     },
     "fdaf544b09d91933e63e426e": {
       "plant": "aloe",
@@ -696,6 +698,11 @@
       "id": "e787299c65edfc3727d62b5b",
       "plant": "orchid-ok",
       "at": "2026-12-21T08:01:45.048Z"
+    },
+    {
+      "id": "2e70b55309c34844f17c54b8",
+      "plant": "gloxinia",
+      "at": "2026-12-21T08:01:50.737Z"
     }
   ],
   "feedings": [],

@@ -639,6 +639,20 @@
       },
       "result": "w",
       "resultAt": "2026-12-22T15:34:29.766Z"
+    },
+    "d483c7a070b43b12bfc14975": {
+      "plant": "violets",
+      "key": "water:violets",
+      "day": "2026-12-24",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-27"
+      }
     }
   },
   "waterings": [

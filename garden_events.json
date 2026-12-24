@@ -652,7 +652,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-27"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-24T08:16:03.753Z"
     }
   },
   "waterings": [
@@ -745,6 +747,11 @@
       "id": "db00bccf40e086684d9b7434",
       "plant": "citrus-group",
       "at": "2026-12-22T15:34:29.766Z"
+    },
+    {
+      "id": "d483c7a070b43b12bfc14975",
+      "plant": "violets",
+      "at": "2026-12-24T08:16:03.753Z"
     }
   ],
   "feedings": [],

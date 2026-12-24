@@ -803,7 +803,8 @@
       "complete": true
     },
     "2026-12-24": {
-      "header": "sent"
+      "header": "sent",
+      "complete": true
     }
   }
 }

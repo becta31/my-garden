@@ -669,6 +669,20 @@
       "presentation": {
         "nextCheck": "2026-12-28"
       }
+    },
+    "ee2b1d96f25161ef9d60c8ca": {
+      "plant": "adenium-young",
+      "key": "water:adenium-young",
+      "day": "2026-12-25",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2027-01-04"
+      }
     }
   },
   "waterings": [

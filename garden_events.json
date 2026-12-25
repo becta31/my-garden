@@ -684,7 +684,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-04"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-25T08:19:26.038Z"
     }
   },
   "waterings": [
@@ -787,6 +789,11 @@
       "id": "e37e6ff1c4341ed7e34b27f7",
       "plant": "citrus-group",
       "at": "2026-12-25T08:19:21.420Z"
+    },
+    {
+      "id": "ee2b1d96f25161ef9d60c8ca",
+      "plant": "adenium-young",
+      "at": "2026-12-25T08:19:26.038Z"
     }
   ],
   "feedings": [],

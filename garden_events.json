@@ -668,7 +668,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-28"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-25T08:19:21.420Z"
     },
     "ee2b1d96f25161ef9d60c8ca": {
       "plant": "adenium-young",
@@ -780,6 +782,11 @@
       "id": "d483c7a070b43b12bfc14975",
       "plant": "violets",
       "at": "2026-12-24T08:16:03.753Z"
+    },
+    {
+      "id": "e37e6ff1c4341ed7e34b27f7",
+      "plant": "citrus-group",
+      "at": "2026-12-25T08:19:21.420Z"
     }
   ],
   "feedings": [],

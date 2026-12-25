@@ -655,6 +655,20 @@
       },
       "result": "w",
       "resultAt": "2026-12-24T08:16:03.753Z"
+    },
+    "e37e6ff1c4341ed7e34b27f7": {
+      "plant": "citrus-group",
+      "key": "water:citrus-group",
+      "day": "2026-12-25",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2026-12-28"
+      }
     }
   },
   "waterings": [

@@ -700,7 +700,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-02"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-26T18:34:59.278Z"
     },
     "f2a644dff21ebd547a47acc2": {
       "plant": "orchid-ok",
@@ -822,6 +824,11 @@
       "id": "ee2b1d96f25161ef9d60c8ca",
       "plant": "adenium-young",
       "at": "2026-12-25T08:19:26.038Z"
+    },
+    {
+      "id": "cdc3fa92c8abc545bd90be57",
+      "plant": "pomegranate-mini",
+      "at": "2026-12-26T18:34:59.278Z"
     }
   ],
   "feedings": [],

@@ -716,7 +716,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-31"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-26T18:35:05.170Z"
     }
   },
   "waterings": [
@@ -829,6 +831,11 @@
       "id": "cdc3fa92c8abc545bd90be57",
       "plant": "pomegranate-mini",
       "at": "2026-12-26T18:34:59.278Z"
+    },
+    {
+      "id": "f2a644dff21ebd547a47acc2",
+      "plant": "orchid-ok",
+      "at": "2026-12-26T18:35:05.170Z"
     }
   ],
   "feedings": [],

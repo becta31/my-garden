@@ -732,7 +732,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2026-12-30"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-27T08:01:28.509Z"
     }
   },
   "waterings": [
@@ -850,6 +852,11 @@
       "id": "f2a644dff21ebd547a47acc2",
       "plant": "orchid-ok",
       "at": "2026-12-26T18:35:05.170Z"
+    },
+    {
+      "id": "99b8165dbbce9ae30ad33b5e",
+      "plant": "violets",
+      "at": "2026-12-27T08:01:28.509Z"
     }
   ],
   "feedings": [],

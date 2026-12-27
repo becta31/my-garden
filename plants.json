@@ -291,7 +291,7 @@
       "waterCheck": "Проверить верхний слой; полить при подсыхании, не пересушивать ком.",
       "watering": {
         "checkIntervalDays": {
-          "winter": 3,
+          "winter": 4,
           "spring": 3,
           "summer": 2,
           "autumn": 3

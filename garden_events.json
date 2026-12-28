@@ -780,7 +780,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-04"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-28T10:41:42.869Z"
     }
   },
   "waterings": [
@@ -903,6 +905,11 @@
       "id": "99b8165dbbce9ae30ad33b5e",
       "plant": "violets",
       "at": "2026-12-27T08:01:28.509Z"
+    },
+    {
+      "id": "fcac4df7febcd96a3f39011e",
+      "plant": "gloxinia",
+      "at": "2026-12-28T10:41:42.869Z"
     }
   ],
   "feedings": [],

@@ -763,6 +763,20 @@
       "presentation": {
         "nextCheck": "2027-01-18"
       }
+    },
+    "fcac4df7febcd96a3f39011e": {
+      "plant": "gloxinia",
+      "key": "water:gloxinia",
+      "day": "2026-12-28",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2027-01-04"
+      }
     }
   },
   "waterings": [

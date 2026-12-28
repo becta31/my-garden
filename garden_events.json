@@ -764,7 +764,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-18"
-      }
+      },
+      "result": "m",
+      "resultAt": "2026-12-28T10:41:37.654Z"
     },
     "fcac4df7febcd96a3f39011e": {
       "plant": "gloxinia",
@@ -905,7 +907,8 @@
   ],
   "feedings": [],
   "deferrals": {
-    "water:citrus-group": "2026-12-29"
+    "water:citrus-group": "2026-12-29",
+    "water:cactus-seeds": "2026-12-29"
   },
   "weather": {
     "temp": -2,

@@ -828,7 +828,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-12"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-29T08:06:33.362Z"
     },
     "5150a9e8a9dbb2eac5642bd7": {
       "plant": "echeveria",
@@ -1011,7 +1013,9 @@
     }
   ],
   "feedings": [],
-  "deferrals": {},
+  "deferrals": {
+    "water:anacampseros": "2026-12-30"
+  },
   "weather": {
     "temp": -1,
     "saved_at": "2026-12-29T08:00:35.047288+00:00"

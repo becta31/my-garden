@@ -812,7 +812,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-19"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-29T08:06:20.325Z"
     },
     "f33b15c1d84dac64d1edfdd1": {
       "plant": "anacampseros",
@@ -1001,12 +1003,15 @@
       "id": "696687d9e64956205a0d05b8",
       "plant": "citrus-group",
       "at": "2026-12-29T08:06:14.252Z"
+    },
+    {
+      "id": "1e6fa7cac124bafed9630212",
+      "plant": "cactus-seeds",
+      "at": "2026-12-29T08:06:20.325Z"
     }
   ],
   "feedings": [],
-  "deferrals": {
-    "water:cactus-seeds": "2026-12-29"
-  },
+  "deferrals": {},
   "weather": {
     "temp": -1,
     "saved_at": "2026-12-29T08:00:35.047288+00:00"

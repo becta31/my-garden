@@ -796,7 +796,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-01"
-      }
+      },
+      "result": "w",
+      "resultAt": "2026-12-29T08:06:14.252Z"
     },
     "1e6fa7cac124bafed9630212": {
       "plant": "cactus-seeds",
@@ -994,11 +996,15 @@
       "id": "fcac4df7febcd96a3f39011e",
       "plant": "gloxinia",
       "at": "2026-12-28T10:41:42.869Z"
+    },
+    {
+      "id": "696687d9e64956205a0d05b8",
+      "plant": "citrus-group",
+      "at": "2026-12-29T08:06:14.252Z"
     }
   ],
   "feedings": [],
   "deferrals": {
-    "water:citrus-group": "2026-12-29",
     "water:cactus-seeds": "2026-12-29"
   },
   "weather": {

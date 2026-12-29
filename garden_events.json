@@ -844,7 +844,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-12"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-29T08:06:41.801Z"
     },
     "c5dd83e12ea1fad322bf9207": {
       "plant": "haworthia",
@@ -1014,7 +1016,8 @@
   ],
   "feedings": [],
   "deferrals": {
-    "water:anacampseros": "2026-12-30"
+    "water:anacampseros": "2026-12-30",
+    "water:echeveria": "2026-12-30"
   },
   "weather": {
     "temp": -1,

@@ -797,6 +797,20 @@
       "presentation": {
         "nextCheck": "2027-01-01"
       }
+    },
+    "1e6fa7cac124bafed9630212": {
+      "plant": "cactus-seeds",
+      "key": "water:cactus-seeds",
+      "day": "2026-12-29",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2027-01-19"
+      }
     }
   },
   "waterings": [

@@ -996,7 +996,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-14"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-31T11:29:49.858Z"
     },
     "2a003ef50c96f5160e7efdfc": {
       "plant": "haworthia",
@@ -1167,7 +1169,7 @@
   "feedings": [],
   "deferrals": {
     "water:anacampseros": "2027-01-01",
-    "water:echeveria": "2026-12-30",
+    "water:echeveria": "2027-01-01",
     "water:haworthia": "2026-12-30",
     "water:faucaria": "2026-12-30",
     "water:violets": "2027-01-01",

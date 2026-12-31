@@ -980,7 +980,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-14"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-31T11:29:45.134Z"
     },
     "0b4840da6200ce9f0a6b49b5": {
       "plant": "echeveria",
@@ -1164,7 +1166,7 @@
   ],
   "feedings": [],
   "deferrals": {
-    "water:anacampseros": "2026-12-30",
+    "water:anacampseros": "2027-01-01",
     "water:echeveria": "2026-12-30",
     "water:haworthia": "2026-12-30",
     "water:faucaria": "2026-12-30",

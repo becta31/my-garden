@@ -1012,7 +1012,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-14"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-31T11:29:54.317Z"
     },
     "3bcfac12e0db94def539701f": {
       "plant": "faucaria",
@@ -1170,7 +1172,7 @@
   "deferrals": {
     "water:anacampseros": "2027-01-01",
     "water:echeveria": "2027-01-01",
-    "water:haworthia": "2026-12-30",
+    "water:haworthia": "2027-01-01",
     "water:faucaria": "2026-12-30",
     "water:violets": "2027-01-01",
     "water:orchid-ok": "2027-01-01"

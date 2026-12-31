@@ -964,7 +964,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-05"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-31T11:29:37.138Z"
     },
     "38191cfb652eecd4b1310d38": {
       "plant": "anacampseros",
@@ -1166,7 +1168,8 @@
     "water:echeveria": "2026-12-30",
     "water:haworthia": "2026-12-30",
     "water:faucaria": "2026-12-30",
-    "water:violets": "2027-01-01"
+    "water:violets": "2027-01-01",
+    "water:orchid-ok": "2027-01-01"
   },
   "weather": {
     "temp": 1,

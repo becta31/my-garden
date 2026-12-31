@@ -1028,7 +1028,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-14"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-31T11:29:57.721Z"
     }
   },
   "waterings": [
@@ -1173,7 +1175,7 @@
     "water:anacampseros": "2027-01-01",
     "water:echeveria": "2027-01-01",
     "water:haworthia": "2027-01-01",
-    "water:faucaria": "2026-12-30",
+    "water:faucaria": "2027-01-01",
     "water:violets": "2027-01-01",
     "water:orchid-ok": "2027-01-01"
   },

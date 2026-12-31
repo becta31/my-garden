@@ -948,7 +948,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-04"
-      }
+      },
+      "result": "s",
+      "resultAt": "2026-12-31T11:29:21.234Z"
     },
     "c7c1b4d37859ea16956799fd": {
       "plant": "orchid-ok",
@@ -1163,7 +1165,8 @@
     "water:anacampseros": "2026-12-30",
     "water:echeveria": "2026-12-30",
     "water:haworthia": "2026-12-30",
-    "water:faucaria": "2026-12-30"
+    "water:faucaria": "2026-12-30",
+    "water:violets": "2027-01-01"
   },
   "weather": {
     "temp": 1,

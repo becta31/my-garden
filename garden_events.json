@@ -1140,7 +1140,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-15"
-      }
+      },
+      "result": "w",
+      "resultAt": "2027-01-01T15:27:32.062Z"
     }
   },
   "waterings": [
@@ -1308,12 +1310,15 @@
       "id": "8091507a2477cb3250c82e83",
       "plant": "haworthia",
       "at": "2027-01-01T15:27:25.284Z"
+    },
+    {
+      "id": "0835bd231679e42d45a960d2",
+      "plant": "faucaria",
+      "at": "2027-01-01T15:27:32.062Z"
     }
   ],
   "feedings": [],
-  "deferrals": {
-    "water:faucaria": "2027-01-01"
-  },
+  "deferrals": {},
   "weather": {
     "temp": 2,
     "saved_at": "2027-01-01T08:00:36.205202+00:00"

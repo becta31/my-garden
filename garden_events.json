@@ -1124,7 +1124,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-15"
-      }
+      },
+      "result": "w",
+      "resultAt": "2027-01-01T15:27:25.284Z"
     },
     "0835bd231679e42d45a960d2": {
       "plant": "faucaria",
@@ -1301,11 +1303,15 @@
       "id": "577cf17fb0fb3b92eddf7aae",
       "plant": "echeveria",
       "at": "2027-01-01T15:27:20.831Z"
+    },
+    {
+      "id": "8091507a2477cb3250c82e83",
+      "plant": "haworthia",
+      "at": "2027-01-01T15:27:25.284Z"
     }
   ],
   "feedings": [],
   "deferrals": {
-    "water:haworthia": "2027-01-01",
     "water:faucaria": "2027-01-01"
   },
   "weather": {

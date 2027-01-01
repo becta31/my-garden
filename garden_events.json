@@ -1076,7 +1076,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-06"
-      }
+      },
+      "result": "w",
+      "resultAt": "2027-01-01T15:27:06.588Z"
     },
     "8405c1792987906b7dc3f8a6": {
       "plant": "anacampseros",
@@ -1280,6 +1282,11 @@
       "id": "d24b627b7beaea8c78d365ba",
       "plant": "violets",
       "at": "2027-01-01T15:26:58.626Z"
+    },
+    {
+      "id": "381dc5c0a84f243a06864447",
+      "plant": "orchid-ok",
+      "at": "2027-01-01T15:27:06.588Z"
     }
   ],
   "feedings": [],
@@ -1287,8 +1294,7 @@
     "water:anacampseros": "2027-01-01",
     "water:echeveria": "2027-01-01",
     "water:haworthia": "2027-01-01",
-    "water:faucaria": "2027-01-01",
-    "water:orchid-ok": "2027-01-01"
+    "water:faucaria": "2027-01-01"
   },
   "weather": {
     "temp": 2,

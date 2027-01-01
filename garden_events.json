@@ -1060,7 +1060,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-05"
-      }
+      },
+      "result": "w",
+      "resultAt": "2027-01-01T15:26:58.626Z"
     },
     "381dc5c0a84f243a06864447": {
       "plant": "orchid-ok",
@@ -1273,6 +1275,11 @@
       "id": "55ca272a3e4979008f8824eb",
       "plant": "citrus-group",
       "at": "2027-01-01T15:26:53.665Z"
+    },
+    {
+      "id": "d24b627b7beaea8c78d365ba",
+      "plant": "violets",
+      "at": "2027-01-01T15:26:58.626Z"
     }
   ],
   "feedings": [],
@@ -1281,7 +1288,6 @@
     "water:echeveria": "2027-01-01",
     "water:haworthia": "2027-01-01",
     "water:faucaria": "2027-01-01",
-    "water:violets": "2027-01-01",
     "water:orchid-ok": "2027-01-01"
   },
   "weather": {

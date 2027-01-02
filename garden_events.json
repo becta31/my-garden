@@ -1156,7 +1156,9 @@
       "feed": null,
       "presentation": {
         "nextCheck": "2027-01-09"
-      }
+      },
+      "result": "w",
+      "resultAt": "2027-01-02T10:34:58.216Z"
     },
     "836d55b53decb8ae5b30e8b2": {
       "plant": "zamioculcas",
@@ -1343,6 +1345,11 @@
       "id": "0835bd231679e42d45a960d2",
       "plant": "faucaria",
       "at": "2027-01-01T15:27:32.062Z"
+    },
+    {
+      "id": "1cb4063efeddece5336280f1",
+      "plant": "pomegranate-mini",
+      "at": "2027-01-02T10:34:58.216Z"
     }
   ],
   "feedings": [],

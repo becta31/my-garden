@@ -1143,6 +1143,20 @@
       },
       "result": "w",
       "resultAt": "2027-01-01T15:27:32.062Z"
+    },
+    "1cb4063efeddece5336280f1": {
+      "plant": "pomegranate-mini",
+      "key": "water:pomegranate-mini",
+      "day": "2027-01-02",
+      "actions": [
+        "w",
+        "m",
+        "s"
+      ],
+      "feed": null,
+      "presentation": {
+        "nextCheck": "2027-01-09"
+      }
     }
   },
   "waterings": [
